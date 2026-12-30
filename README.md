@@ -1,25 +1,53 @@
-# AI priručnici
+# 📚 AI priručnici
+### 30 knjiga. 300 praktičnih vodiča. Bezbroj mogućnosti primjene umjetne inteligencije.
 
-Besplatna digitalna biblioteka AI priručnika na hrvatskom jeziku: **30 knjiga u 6 kategorija** (Obrazovanje, Posao i karijera, Poslovanje, Kreativnost, Svakodnevni život, Vještine budućnosti), svaka s **10 poglavlja** — ukupno **300 praktičnih vodiča**. Svako poglavlje donosi kratak uvod, savjet, gotov prompt za kopiranje i checklistu koraka. Stranica ima pretragu knjiga i poglavlja, filtere kategorija, spremanje knjiga, praćenje napretka i čitateljsku putovnicu s pečatom za svaku dovršenu knjigu.
+[AI priručnici](https://vjeraba.github.io/ai-prirucnici/) besplatna su digitalna biblioteka na hrvatskom jeziku namijenjena svima koji žele naučiti kako umjetnu inteligenciju koristiti u obrazovanju, poslu, kreativnom radu i svakodnevnom životu.
 
-**Živa stranica:** https://vjeraba.github.io/ai-prirucnici/
+Biblioteka sadrži 30 knjiga raspoređenih u 6 tematskih kategorija, a svaka knjiga donosi 10 praktičnih poglavlja.
 
-## Za koga je
+## Svako poglavlje uključuje:
+📖 Kratak i razumljiv uvod
+💡 Praktičan savjet
+🤖 Gotov AI prompt koji možeš kopirati i prilagoditi
+✅ Popis koraka za samostalnu primjenu
+🚀 Istraži biblioteku
 
-Za učenike, nastavnike, roditelje, poduzetnike, kreatore i sve koji žele AI koristiti praktično, bez teorije i bez plaćanja tečajeva. Odaberi knjigu, riješi problem.
+### 👉[Otvori AI priručnike]:(https://vjeraba.github.io/ai-prirucnici/)
 
-## Kako je nastalo
+### 📂 Šest kategorija
+🎓 Obrazovanje
+💼 Posao i karijera
+📈 Poslovanje
+🎨 Kreativnost
+🏡 Svakodnevni život
+🚀 Vještine budućnosti
 
-Zbirka je nadahnuta stranicom [AI Playbooks](https://aiplaybooks.pages.dev/) autora [@Qw0rthless](https://x.com/Qw0rthless), koji je svoju biblioteku objavio kao besplatan dar za 2027. godinu. Hrvatsku verziju priredila je i prevela **Vjera Barbir Alavanja** — sadržaj je napisan izvorno na hrvatskom jeziku, prema ideji i strukturi originala.
+### ✨ Što biblioteka omogućuje?
+🔎 Pretraživanje knjiga i poglavlja
+📚 Filtriranje prema tematskim kategorijama
+❤️ Spremanje omiljenih knjiga
+📊 Praćenje napretka čitanja
+🏅 Čitateljsku putovnicu s pečatima za dovršene knjige
+📋 Jednostavno kopiranje AI promptova
+Sve je dostupno besplatno, bez registracije.
 
-## Prava korištenja
+# 👥 Kome je namijenjena?
+Učenicima, nastavnicima, roditeljima, poduzetnicima, kreativcima i svima koji žele razvijati AI pismenost kroz praktične primjere.
+### Odaberi knjigu. Istraži mogućnosti. Primijeni naučeno.
 
-- **Originalna ideja i struktura:** AI Playbooks, autor [@Qw0rthless](https://x.com/Qw0rthless) — https://aiplaybooks.pages.dev/
-- **Hrvatska verzija (prijevod i priredba):** Vjera Barbir Alavanja
-- Zbirka se dijeli **besplatno, za obrazovanje i osobnu uporabu**.
-- Slobodno je dijeli dalje uz navođenje izvora: poveznicu na ovaj repozitorij i na originalnu stranicu AI Playbooks.
+# 💜 Kako je nastala biblioteka?
+Projekt je nadahnut besplatnom zbirkom **[AI Playbooks](https://aiplaybooks.pages.dev/)**, koju je autor **[@Qw0rthless](https://x.com/Qw0rthless)** podijelio kao dar za 2027. godinu.
+Hrvatsku verziju priredila je i jezično prilagodila **[Vjera Barbir Alavanja](https://www.linkedin.com/in/vjera/)**, nastavnica informatike, s ciljem približavanja praktične primjene umjetne inteligencije korisnicima hrvatskoga govornog područja.
+
+# ⚖️ Prava korištenja
+- Izvorna ideja i struktura: **[AI Playbooks](https://aiplaybooks.pages.dev/)**, **[@Qw0rthless](https://x.com/Qw0rthless)**
+- Hrvatska prilagodba: **[Vjera Barbir Alavanja](https://www.linkedin.com/in/vjera/)**
+- Biblioteka je besplatno dostupna za čitanje i učenje.
+- Slobodno je dijelite dalje uz navođenje izvora
 - Komercijalna uporaba (prodaja zbirke ili njezinih dijelova) nije dopuštena bez dogovora s autorima.
 
-## Tehnologija
 
-Jedna samostalna HTML datoteka (`index.html`) bez poslužitelja i bez prijave; spremljene knjige i napredak čuvaju se u pregledniku (localStorage). Objavljeno putem GitHub Pages.
+# 🛠️ Tehnologija
+Biblioteka je izrađena kao samostalna HTML datoteka (`index.html`) bez poslužitelja i korisničkih računa
+Spremljene knjige i napredak čuvaju se u lokalno u pregledniku (localStorage) i ne sinkronizira se između uređaja.
+Objavljeno putem GitHub Pages.
