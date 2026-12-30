@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="AI priručnici na hrvatskom jeziku: 30 knjiga i 300 praktičnih vodiča s gotovim promptovima za učenike, nastavnike, poduzetnike i sve znatiželjne. Besplatno za obrazovanje.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hr_HR">
+<meta property="og:site_name" content="AI priručnici">
+<meta property="og:title" content="AI priručnici — 30 knjiga, 300 praktičnih vodiča">
+<meta property="og:description" content="Biblioteka AI priručnika na hrvatskom jeziku. Svako poglavlje donosi gotov prompt koji kopiraš i odmah koristiš. Besplatno za obrazovanje.">
+<meta property="og:image" content="preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI priručnici — polica s pet šarenih knjiga, 30 knjiga i 300 praktičnih vodiča na hrvatskom jeziku">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI priručnici — 30 knjiga, 300 praktičnih vodiča">
+<meta name="twitter:description" content="Biblioteka AI priručnika na hrvatskom jeziku, s gotovim promptovima za kopiranje. Besplatno za obrazovanje.">
+<meta name="twitter:image" content="preview.jpg">
+<meta name="twitter:image:alt" content="AI priručnici — polica s pet šarenih knjiga, 30 knjiga i 300 praktičnih vodiča na hrvatskom jeziku">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='8' width='72' height='84' rx='6' fill='%2314453a'/%3E%3Crect x='14' y='8' width='10' height='84' fill='%230d2f27'/%3E%3Ccircle cx='58' cy='42' r='13' fill='%23f2c94c'/%3E%3C/svg%3E">
+<title>AI priručnici</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f4f1e8; --surface:#fdfbf5; --text:#171713; --dim:#6b675c; --border:#ddd6c4;
+  --accent:#14453a; --on-accent:#f4f1e8; --gold:#b7791f; --radius:12px;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;background:none;border:none;color:inherit;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1rem}
+header.site{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--border);background:rgba(244,241,232,.94);backdrop-filter:blur(8px)}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.5rem;font-family:var(--serif);font-size:1.125rem;font-weight:600}
+.logo .mark{display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;border-radius:.5rem;background:var(--accent);color:var(--on-accent)}
+nav.main{display:flex;align-items:center;gap:.25rem}
+nav.main button{display:flex;align-items:center;gap:.375rem;border-radius:999px;padding:.5rem .75rem;font-size:.875rem;font-weight:500;color:var(--dim)}
+nav.main button:hover{color:var(--text)}
+nav.main button.active{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+nav.main .count{border-radius:999px;background:var(--accent);color:var(--on-accent);padding:.125rem .375rem;font-size:11px;font-weight:600}
+nav.main button.passport{margin-left:.25rem;border-radius:.5rem;background:var(--accent);color:var(--on-accent);padding:.625rem .875rem;font-weight:600;box-shadow:0 1px 2px rgba(30,25,10,.2)}
+nav.main button.passport:hover{filter:brightness(1.15);color:var(--on-accent)}
+@media (max-width:639px){ .logo span.name, nav.main button .lbl{display:none} }
+main{padding-bottom:5rem}
+.hero{padding:3rem 0 2.5rem;text-align:center}
+@media (min-width:640px){.hero{padding-top:4rem}}
+.kicker{font-family:var(--mono);font-size:.75rem;letter-spacing:.28em;color:var(--gold);margin:0}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:2.25rem;line-height:1.08;max-width:48rem;margin:1rem auto 0}
+@media (min-width:640px){.hero h1{font-size:3rem}}
+.hero h1 em,.accent-em{color:var(--accent)}
+.hero .sub{max-width:36rem;margin:1rem auto 0;font-size:1.0625rem;color:var(--dim);line-height:1.6}
+.searchbox{position:relative;max-width:42rem;margin:2rem auto 0}
+.searchbox svg{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+.searchbox input{width:100%;border-radius:999px;border:1px solid var(--border);background:var(--surface);padding:.875rem 3.5rem .875rem 2.75rem;font-size:1rem;box-shadow:0 1px 2px rgba(30,25,10,.08);outline:none;font-family:inherit;color:var(--text)}
+.searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(20,69,58,.18)}
+.searchbox kbd{position:absolute;right:1rem;top:50%;transform:translateY(-50%);border:1px solid var(--border);border-radius:.25rem;background:var(--bg);padding:.125rem .5rem;font-family:var(--mono);font-size:.75rem;color:var(--dim)}
+@media (max-width:639px){.searchbox kbd{display:none}}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1.75rem}
+.chips button{border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--dim);padding:.5rem .875rem;font-size:.875rem;font-weight:500}
+.chips button:hover{border-color:var(--accent);color:var(--text)}
+.chips button.active{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.chips .n{opacity:.7}
+.statsline{margin-top:1.5rem;font-size:.875rem;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2.25rem 1rem}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:2.25rem 1.5rem}}
+@media (min-width:1024px){.grid{grid-template-columns:repeat(5,1fr)}}
+.cover-wrap{position:relative}
+.cover{display:block;width:100%;text-align:left;transition:transform .2s}
+.cover:hover,.cover:focus-visible{transform:translateY(-6px)}
+.cover .book{position:relative;display:flex;flex-direction:column;aspect-ratio:3/4.15;overflow:hidden;border-radius:3px 6px 6px 3px;padding:1rem 1rem 1rem 1.25rem;box-shadow:0 14px 28px rgba(30,25,10,.28)}
+@media (min-width:640px){.cover .book{padding:1.25rem 1.25rem 1.25rem 1.5rem}}
+.cover .spine{position:absolute;inset:0 auto 0 0;width:7px;background:rgba(0,0,0,.25)}
+.cover .spine2{position:absolute;inset:0 auto 0 7px;width:1px;background:rgba(255,255,255,.35)}
+.cover .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.18em;opacity:.9}
+.cover .top .yr{margin-right:1.75rem}
+.cover .ai-za{font-family:var(--serif);font-style:italic;font-size:1rem;opacity:.9;margin:1rem 0 0}
+@media (min-width:640px){.cover .ai-za{font-size:1.125rem}}
+.cover h3{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.05;margin:0}
+@media (min-width:640px){.cover h3{font-size:30px}}
+.cover .motif{margin:auto;width:8rem;height:6rem}
+@media (min-width:640px){.cover .motif{width:9rem;height:7rem}}
+.cover .motif svg{width:100%;height:100%}
+.cover .coll{font-family:var(--mono);font-size:9px;letter-spacing:.22em;opacity:.85;margin:0}
+.bookmark-btn{position:absolute;right:.5rem;top:.5rem;display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;border-radius:999px;background:rgba(0,0,0,.2);color:#fff}
+.bookmark-btn:hover{background:rgba(0,0,0,.35)}
+.shelf{height:5px;border-radius:999px;background:#cbbfa3;box-shadow:0 3px 5px rgba(30,25,10,.25);margin:.5rem .25rem 0}
+.matches{max-width:42rem;margin:0 auto 3rem}
+.matches h2{font-family:var(--serif);font-size:1.25rem;font-weight:600;margin:0 0 .75rem}
+.matches ul{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:.75rem;background:var(--surface);overflow:hidden}
+.matches li+li{border-top:1px solid var(--border)}
+.matches button{display:flex;width:100%;align-items:center;gap:.75rem;padding:.75rem 1rem;text-align:left}
+.matches button:hover{background:var(--bg)}
+.matches .swatch{width:.5rem;height:2rem;border-radius:.25rem;flex-shrink:0}
+.matches .t{font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.matches .m{font-size:.875rem;color:var(--dim);display:block}
+.empty{text-align:center;color:var(--dim);padding:4rem 0}
+.empty button,.link-btn{font-weight:600;color:var(--accent);text-decoration:underline}
+.share{max-width:56rem;margin:5rem auto 0;display:grid;gap:1.5rem;align-items:center}
+@media (min-width:640px){.share{grid-template-columns:1.4fr 1fr}}
+.share img{width:100%;height:auto;border-radius:.75rem;border:1px solid var(--border);box-shadow:0 14px 28px rgba(30,25,10,.22)}
+.share h2{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin:0}
+.share p{color:var(--dim);line-height:1.65;margin:.5rem 0 0}
+.share a.dl{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;border:1px solid var(--border);background:var(--surface);border-radius:.5rem;padding:.625rem 1rem;font-size:.875rem;font-weight:600;text-decoration:none}
+.share a.dl:hover{border-color:var(--accent)}
+.page{padding-top:3rem}
+.page h1{font-family:var(--serif);font-size:2.25rem;font-weight:600;margin:0}
+.page .lede{color:var(--dim);margin-top:.75rem;line-height:1.65;max-width:36rem}
+.back{display:inline-flex;align-items:center;gap:.375rem;font-size:.875rem;font-weight:500;color:var(--dim);margin-top:2rem}
+.back:hover{color:var(--text)}
+.book-head{display:grid;gap:2.5rem;margin-top:2rem}
+@media (min-width:640px){.book-head{grid-template-columns:240px 1fr}}
+@media (min-width:1024px){.book-head{grid-template-columns:300px 1fr}}
+.book-head .cover-col{width:13rem;margin:0 auto}
+@media (min-width:640px){.book-head .cover-col{width:100%}}
+.book-head h1{font-family:var(--serif);font-size:2.25rem;font-weight:600;line-height:1.15;margin:.75rem 0 0}
+@media (min-width:640px){.book-head h1{font-size:3rem}}
+.book-head .desc{color:var(--dim);font-size:1.125rem;line-height:1.65;max-width:42rem;margin:1rem 0 0}
+.meta-row{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.875rem;color:var(--dim);margin-top:1rem}
+.meta-row span{display:inline-flex;align-items:center;gap:.375rem}
+.progress-box{max-width:28rem;margin-top:1.75rem}
+.progress-box .lbl{display:flex;justify-content:space-between;font-size:.875rem;margin-bottom:.5rem}
+.progress-box .lbl .dim{color:var(--dim)}
+.bar{height:.5rem;border-radius:999px;background:var(--border);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .3s}
+.done-note{display:flex;align-items:center;gap:.5rem;font-weight:500;color:var(--accent);margin-top:.75rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:.5rem;padding:.75rem 1.25rem;font-weight:600;text-decoration:none}
+.btn.primary{background:var(--accent);color:var(--on-accent);box-shadow:0 1px 2px rgba(30,25,10,.2)}
+.btn.primary:hover{filter:brightness(1.15)}
+.btn.ghost{border:1px solid var(--border);background:var(--surface)}
+.btn.ghost:hover{border-color:var(--accent)}
+.toc-list{margin-top:3.5rem}
+.toc-list h2{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin:0}
+.toc-list ol{list-style:none;margin:1.25rem 0 0;padding:0;border:1px solid var(--border);border-radius:.75rem;background:var(--surface);box-shadow:0 1px 2px rgba(30,25,10,.06);overflow:hidden}
+.toc-list li{display:flex;align-items:center;gap:.75rem;padding:.875rem 1rem}
+@media (min-width:640px){.toc-list li{gap:1rem;padding:.875rem 1.25rem}}
+.toc-list li+li{border-top:1px solid var(--border)}
+.toc-list .num{width:1.75rem;text-align:right;font-family:var(--mono);font-size:.875rem;color:var(--dim);flex-shrink:0}
+.toc-list .ch{flex:1;min-width:0;text-align:left}
+.toc-list .ch .t{font-weight:500;line-height:1.4;display:block}
+.toc-list .ch .t.done{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(20,69,58,.5)}
+.toc-list .ch .m{font-size:.875rem;color:var(--dim);display:block;margin-top:.125rem}
+.check-btn{display:flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:999px;border:2px solid var(--border);color:transparent;flex-shrink:0}
+.check-btn:hover{border-color:var(--accent)}
+.check-btn.done{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.passport-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:2rem}
+@media (min-width:640px){.passport-stats{gap:1rem}}
+.passport-stats .stat{border:1px solid var(--border);border-radius:.75rem;background:var(--surface);padding:1.25rem 1rem;text-align:center;box-shadow:0 1px 2px rgba(30,25,10,.06)}
+.passport-stats .v{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--accent);margin:0}
+@media (min-width:640px){.passport-stats .v{font-size:1.875rem}}
+.passport-stats .l{font-size:.75rem;color:var(--dim);margin:.25rem 0 0}
+@media (min-width:640px){.passport-stats .l{font-size:.875rem}}
+.big-bar{height:.625rem;border-radius:999px;background:var(--border);overflow:hidden;margin-top:1.5rem}
+.big-bar i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .3s}
+.stamps{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:3rem}
+@media (min-width:640px){.stamps{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1024px){.stamps{grid-template-columns:repeat(5,1fr)}}
+.stamp{border:1px solid var(--border);border-radius:.75rem;background:var(--surface);padding:1rem;text-align:center;box-shadow:0 1px 2px rgba(30,25,10,.06);transition:transform .2s;width:100%}
+.stamp:hover{transform:translateY(-2px)}
+.stamp .seal{margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;width:5rem;height:5rem;border-radius:999px;border:3px dashed var(--border);transform:rotate(-6deg);font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--dim);opacity:.55}
+.stamp.complete .seal{color:var(--accent);opacity:1}
+.stamp .seal .frac{font-family:var(--serif);font-size:1.25rem;font-weight:600;letter-spacing:0}
+.stamp .bt{font-family:var(--serif);font-weight:600;line-height:1.25;display:block;margin-top:.75rem}
+.stamp .bm{font-size:.75rem;color:var(--dim);display:block;margin-top:.25rem}
+.chapter-layout{display:grid;gap:2.5rem;margin-top:2rem}
+@media (min-width:1024px){.chapter-layout{grid-template-columns:280px 1fr}}
+aside.toc{display:none}
+@media (min-width:1024px){aside.toc{display:block}}
+aside.toc .box{position:sticky;top:6rem;border:1px solid var(--border);border-radius:.75rem;background:var(--bg);padding:1.25rem}
+.toc-inner .vol{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold);margin:0}
+.toc-inner .bt{font-family:var(--serif);font-size:1.125rem;font-weight:600;line-height:1.25;margin:.25rem 0 0}
+.toc-inner .prog{margin-top:1rem}
+.toc-inner .prog .lbl{display:flex;justify-content:space-between;font-size:.75rem;color:var(--dim);margin-bottom:.375rem}
+.toc-inner ol{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.25rem}
+.toc-inner ol button{display:flex;width:100%;align-items:flex-start;gap:.625rem;border-radius:.5rem;padding:.5rem .75rem;text-align:left;font-size:.875rem;line-height:1.4}
+.toc-inner ol button:hover{background:var(--surface)}
+.toc-inner ol button.current{background:var(--accent);color:var(--on-accent);font-weight:600}
+.toc-inner .n{font-family:var(--mono);font-size:.75rem;opacity:.75;margin-top:.125rem;flex-shrink:0}
+.toc-inner .t{flex:1}
+details.toc-mobile{border:1px solid var(--border);border-radius:.75rem;background:var(--surface);padding:1.25rem;margin-bottom:2rem}
+@media (min-width:1024px){details.toc-mobile{display:none}}
+details.toc-mobile summary{cursor:pointer;font-weight:600}
+details.toc-mobile .toc-inner{margin-top:1rem}
+article.chapter{min-width:0}
+.chapter-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:1rem}
+.chapter-head h1{font-family:var(--serif);font-size:1.875rem;font-weight:600;line-height:1.2;max-width:42rem;margin:.75rem 0 0}
+@media (min-width:640px){.chapter-head h1{font-size:2.25rem}}
+.chapter-head .mins{display:flex;align-items:center;gap:.375rem;font-size:.875rem;color:var(--dim);margin-top:.75rem}
+.font-ctl{display:flex;align-items:center;gap:.25rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);padding:.25rem}
+.font-ctl button{display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;border-radius:999px}
+.font-ctl button:hover{background:var(--bg)}
+.font-ctl button:disabled{opacity:.4;cursor:default}
+.font-ctl .a{font-family:var(--serif);padding:0 .25rem}
+.chapter-body{max-width:42rem;margin-top:2rem;line-height:1.75;display:grid;gap:1.25rem}
+.chapter-body p{margin:0}
+.tip{display:flex;gap:.75rem;max-width:42rem;margin-top:2.25rem;border:1px solid #e5cf9e;border-radius:.75rem;background:#fbf3dd;padding:1.25rem;line-height:1.65}
+.tip svg{flex-shrink:0;margin-top:.125rem;color:var(--gold)}
+.tip p{margin:0}
+.tip strong{font-family:var(--serif)}
+.prompt-sec,.steps-sec{max-width:42rem;margin-top:2.25rem}
+.prompt-sec .row{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.prompt-sec h2,.steps-sec h2{font-family:var(--serif);font-size:1.25rem;font-weight:600;margin:0}
+.copy-btn{display:inline-flex;align-items:center;gap:.375rem;flex-shrink:0;border-radius:.5rem;background:var(--accent);color:var(--on-accent);padding:.625rem .875rem;font-size:.875rem;font-weight:600}
+.copy-btn:hover{filter:brightness(1.15)}
+pre.prompt{margin:.75rem 0 0;overflow-x:auto;white-space:pre-wrap;border-radius:.75rem;background:#1d2b26;color:#e8f3ec;padding:1.25rem;font-family:var(--mono);font-size:13px;line-height:1.65}
+.copied{font-size:.875rem;color:var(--accent);margin-top:.5rem}
+.steps-sec ul{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.75rem}
+.steps-sec label{display:flex;align-items:flex-start;gap:.75rem;border:1px solid var(--border);border-radius:.75rem;background:var(--surface);padding:1rem;line-height:1.65;cursor:pointer}
+.steps-sec label:hover{border-color:var(--accent)}
+.steps-sec input{margin-top:.25rem;width:1.25rem;height:1.25rem;flex-shrink:0;accent-color:#14453a}
+.steps-sec .checked{color:var(--dim);text-decoration:line-through}
+.done-btn{display:inline-flex;align-items:center;gap:.5rem;margin-top:2.5rem;border-radius:.5rem;padding:.875rem 1.5rem;font-weight:600;box-shadow:0 1px 2px rgba(30,25,10,.15)}
+.done-btn:not(.is-done){background:var(--accent);color:var(--on-accent)}
+.done-btn:not(.is-done):hover{filter:brightness(1.15)}
+.done-btn.is-done{border:1px solid var(--accent);background:var(--surface);color:var(--accent)}
+.ch-nav{display:flex;align-items:stretch;justify-content:space-between;gap:.75rem;max-width:42rem;margin-top:3rem;border-top:1px solid var(--border);padding-top:1.5rem}
+.ch-nav button{display:flex;align-items:center;gap:.5rem;max-width:48%;border:1px solid var(--border);border-radius:.5rem;background:var(--surface);padding:.75rem 1rem;text-align:left}
+.ch-nav button:hover{border-color:var(--accent)}
+.ch-nav button.next{text-align:right}
+.ch-nav button.finish{background:var(--accent);color:var(--on-accent);font-weight:600;border-color:var(--accent)}
+.ch-nav .dir{font-size:.75rem;color:var(--dim);display:block}
+.ch-nav button.finish .dir{color:inherit}
+.ch-nav .ttl{font-size:.875rem;font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:11rem}
+footer.site{border-top:1px solid var(--border)}
+footer.site .inner{max-width:48rem;margin:0 auto;padding:2rem 1rem;text-align:center}
+footer.site .note{font-size:.875rem;line-height:1.65;color:var(--dim);margin:0}
+footer.site .note a{font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+footer.site .line{margin:1rem 0 0;font-family:var(--mono);font-size:.75rem;letter-spacing:.18em;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <button class="logo" data-action="nav" data-view="library" aria-label="AI priručnici — početna">
+      <span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+      <span class="name">AI priručnici</span>
+    </button>
+    <nav class="main" aria-label="Glavna navigacija">
+      <button data-action="nav" data-view="library" id="nav-library"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span class="lbl">Biblioteka</span></button>
+      <button data-action="nav" data-view="saved" id="nav-saved"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="lbl">Spremljeno</span><span class="count" id="saved-count">0</span></button>
+      <button class="passport" data-action="nav" data-view="passport"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M19 22v-4a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v4"/><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg>Putovnica</button>
+    </nav>
+  </div>
+</header>
+<main id="app" class="wrap"></main>
+<footer class="site">
+  <div class="inner">
+    <p class="note">Ova je zbirka nadahnuta stranicom <a href="https://aiplaybooks.pages.dev/" target="_blank" rel="noreferrer">AI Playbooks</a>. Sadržaj je napisan izvorno na hrvatskom jeziku i dijeli se besplatno za obrazovanje.</p>
+    <p class="line">ZBIRKA AI PRIRUČNIKA · IZDANJE 2027. · 30 KNJIGA · 300 VODIČA</p>
+  </div>
+</footer>
+<script>
+"use strict";
+const BOOKS = [{"id": "ucenike", "volume": 1, "audience": "učenike", "title": "AI za učenike", "category": "Obrazovanje", "bg": "#2456c8", "fg": "#f5f1e3", "accent": "#f2c94c", "motif": 0, "description": "Deset praktičnih vodiča za učenje bez bubanja, pripremu za ispite i školske projekte. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "učenje bez bubanja, pripremu za ispite i školske projekte", "chapters": [{"id": "ucenike-1", "title": "Sažmi gradivo vlastitim riječima", "minutes": 3}, {"id": "ucenike-2", "title": "Napravi kartice za ponavljanje", "minutes": 4}, {"id": "ucenike-3", "title": "Pretvori bilješke u kviz", "minutes": 5}, {"id": "ucenike-4", "title": "Razjasni težak pojam primjerom", "minutes": 6}, {"id": "ucenike-5", "title": "Napravi plan učenja za ispit", "minutes": 3}, {"id": "ucenike-6", "title": "Pripremi se za usmeno odgovaranje", "minutes": 4}, {"id": "ucenike-7", "title": "Provjeri domaću zadaću bez prepisivanja", "minutes": 5}, {"id": "ucenike-8", "title": "Organiziraj projekt u korake", "minutes": 6}, {"id": "ucenike-9", "title": "Nauči iz pogrešaka na testu", "minutes": 3}, {"id": "ucenike-10", "title": "Pripremi prezentaciju za razred", "minutes": 4}]}, {"id": "nastavnike", "volume": 2, "audience": "nastavnike", "title": "AI za nastavnike", "category": "Obrazovanje", "bg": "#d95d39", "fg": "#fff6ea", "accent": "#7a2e1d", "motif": 1, "description": "Deset praktičnih vodiča za pripremu nastave, diferencijaciju i povratne informacije učenicima. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "pripremu nastave, diferencijaciju i povratne informacije učenicima", "chapters": [{"id": "nastavnike-1", "title": "Pripremi uvod u sat koji budi znatiželju", "minutes": 4}, {"id": "nastavnike-2", "title": "Diferenciraj zadatke za različite razine", "minutes": 5}, {"id": "nastavnike-3", "title": "Sastavi kviz s objašnjenjima odgovora", "minutes": 6}, {"id": "nastavnike-4", "title": "Napiši povratnu informaciju učeniku", "minutes": 3}, {"id": "nastavnike-5", "title": "Pripremi aktivnost za rad u paru", "minutes": 4}, {"id": "nastavnike-6", "title": "Prilagodi tekst učenicima s teškoćama", "minutes": 5}, {"id": "nastavnike-7", "title": "Sastavi rubriku za ocjenjivanje projekta", "minutes": 6}, {"id": "nastavnike-8", "title": "Osmisli pitanja za raspravu", "minutes": 3}, {"id": "nastavnike-9", "title": "Pripremi roditeljski sastanak", "minutes": 4}, {"id": "nastavnike-10", "title": "Reflektiraj sat i planiraj poboljšanje", "minutes": 5}]}, {"id": "istrazivace", "volume": 3, "audience": "istraživače", "title": "AI za istraživače", "category": "Obrazovanje", "bg": "#e9c46a", "fg": "#2b2110", "accent": "#b3541e", "motif": 2, "description": "Deset praktičnih vodiča za istraživačka pitanja, literaturu i pisanje znanstvenih radova. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "istraživačka pitanja, literaturu i pisanje znanstvenih radova", "chapters": [{"id": "istrazivace-1", "title": "Suzi istraživačko pitanje", "minutes": 5}, {"id": "istrazivace-2", "title": "Napravi pregled literature u tablici", "minutes": 6}, {"id": "istrazivace-3", "title": "Usporedi dvije studije kritički", "minutes": 3}, {"id": "istrazivace-4", "title": "Pripremi sažetak članka", "minutes": 4}, {"id": "istrazivace-5", "title": "Osmisli metodologiju korak po korak", "minutes": 5}, {"id": "istrazivace-6", "title": "Provjeri tvrdnje i izvore", "minutes": 6}, {"id": "istrazivace-7", "title": "Sastavi nacrt znanstvenog rada", "minutes": 3}, {"id": "istrazivace-8", "title": "Pripremi odgovore recenzentima", "minutes": 4}, {"id": "istrazivace-9", "title": "Pretvori podatke u jasne zaključke", "minutes": 5}, {"id": "istrazivace-10", "title": "Pripremi izlaganje za konferenciju", "minutes": 6}]}, {"id": "ucenje-jezika", "volume": 4, "audience": "učenje jezika", "title": "AI za učenje jezika", "category": "Obrazovanje", "bg": "#5b2a86", "fg": "#f6efff", "accent": "#f2a65a", "motif": 3, "description": "Deset praktičnih vodiča za razgovor, vokabular i gramatiku kroz svakodnevnu vježbu. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "razgovor, vokabular i gramatiku kroz svakodnevnu vježbu", "chapters": [{"id": "ucenje-jezika-1", "title": "Vježbaj razgovor s AI sugovornikom", "minutes": 6}, {"id": "ucenje-jezika-2", "title": "Nauči riječi u rečenicama, ne napamet", "minutes": 3}, {"id": "ucenje-jezika-3", "title": "Ispravi tekst i objasni pogreške", "minutes": 4}, {"id": "ucenje-jezika-4", "title": "Pripremi se za putovanje frazama", "minutes": 5}, {"id": "ucenje-jezika-5", "title": "Vježbaj izgovor ponavljanjem", "minutes": 6}, {"id": "ucenje-jezika-6", "title": "Razumij gramatiku kroz primjere", "minutes": 3}, {"id": "ucenje-jezika-7", "title": "Čitaj tekst na svojoj razini", "minutes": 4}, {"id": "ucenje-jezika-8", "title": "Pripremi se za jezični ispit", "minutes": 5}, {"id": "ucenje-jezika-9", "title": "Vodi dnevnik na stranom jeziku", "minutes": 6}, {"id": "ucenje-jezika-10", "title": "Uči idiome kroz priče", "minutes": 3}]}, {"id": "samouke", "volume": 5, "audience": "samouke", "title": "AI za samouke", "category": "Obrazovanje", "bg": "#14532d", "fg": "#eef7e8", "accent": "#f2c94c", "motif": 4, "description": "Deset praktičnih vodiča za samostalno učenje bilo koje teme, korak po korak. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "samostalno učenje bilo koje teme, korak po korak", "chapters": [{"id": "samouke-1", "title": "Napravi osobni plan učenja", "minutes": 3}, {"id": "samouke-2", "title": "Podijeli veliku temu na male korake", "minutes": 4}, {"id": "samouke-3", "title": "Uči aktivnim prisjećanjem", "minutes": 5}, {"id": "samouke-4", "title": "Pronađi rupe u znanju", "minutes": 6}, {"id": "samouke-5", "title": "Napravi projekt koji dokazuje vještinu", "minutes": 3}, {"id": "samouke-6", "title": "Uči iz videa i članaka učinkovito", "minutes": 4}, {"id": "samouke-7", "title": "Postavi tjedne ciljeve učenja", "minutes": 5}, {"id": "samouke-8", "title": "Objasni drugome što si naučio", "minutes": 6}, {"id": "samouke-9", "title": "Ostani motiviran kad zapne", "minutes": 3}, {"id": "samouke-10", "title": "Napravi portfolio naučenog", "minutes": 4}]}, {"id": "uredske-poslove", "volume": 6, "audience": "uredske poslove", "title": "AI za uredske poslove", "category": "Posao i karijera", "bg": "#ece7da", "fg": "#22201a", "accent": "#d95d39", "motif": 5, "description": "Deset praktičnih vodiča za e-poštu, sastanke, izvještaje i organizaciju radnog tjedna. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "e-poštu, sastanke, izvještaje i organizaciju radnog tjedna", "chapters": [{"id": "uredske-poslove-1", "title": "Sažmi dugi e-mail u tri rečenice", "minutes": 4}, {"id": "uredske-poslove-2", "title": "Napiši pristojan poslovni e-mail", "minutes": 5}, {"id": "uredske-poslove-3", "title": "Pripremi zapisnik sa sastanka", "minutes": 6}, {"id": "uredske-poslove-4", "title": "Organiziraj tjedan i prioritete", "minutes": 3}, {"id": "uredske-poslove-5", "title": "Pretvori bilješke u izvještaj", "minutes": 4}, {"id": "uredske-poslove-6", "title": "Pripremi prezentaciju za tim", "minutes": 5}, {"id": "uredske-poslove-7", "title": "Uredi tablicu i pronađi pogreške", "minutes": 6}, {"id": "uredske-poslove-8", "title": "Napiši upute za kolege", "minutes": 3}, {"id": "uredske-poslove-9", "title": "Pripremi se za teško pitanje šefa", "minutes": 4}, {"id": "uredske-poslove-10", "title": "Automatiziraj ponavljajuće zadatke", "minutes": 5}]}, {"id": "trazenje-posla", "volume": 7, "audience": "traženje posla", "title": "AI za traženje posla", "category": "Posao i karijera", "bg": "#a4133c", "fg": "#fff0f3", "accent": "#f2c94c", "motif": 6, "description": "Deset praktičnih vodiča za životopis, motivacijska pisma i razgovore za posao. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "životopis, motivacijska pisma i razgovore za posao", "chapters": [{"id": "trazenje-posla-1", "title": "Prilagodi životopis oglasu", "minutes": 5}, {"id": "trazenje-posla-2", "title": "Napiši motivacijsko pismo bez floskula", "minutes": 6}, {"id": "trazenje-posla-3", "title": "Pripremi se za razgovor za posao", "minutes": 3}, {"id": "trazenje-posla-4", "title": "Vježbaj odgovore na teška pitanja", "minutes": 4}, {"id": "trazenje-posla-5", "title": "Istraži tvrtku prije razgovora", "minutes": 5}, {"id": "trazenje-posla-6", "title": "Napiši poruku regruteru", "minutes": 6}, {"id": "trazenje-posla-7", "title": "Istakni vještine iz iskustva", "minutes": 3}, {"id": "trazenje-posla-8", "title": "Pripremi portfolio radova", "minutes": 4}, {"id": "trazenje-posla-9", "title": "Pregovaraj o plaći s argumentima", "minutes": 5}, {"id": "trazenje-posla-10", "title": "Napravi plan traženja posla", "minutes": 6}]}, {"id": "voditelje", "volume": 8, "audience": "voditelje", "title": "AI za voditelje", "category": "Posao i karijera", "bg": "#1d3557", "fg": "#eaf2ff", "accent": "#e63946", "motif": 7, "description": "Deset praktičnih vodiča za vođenje tima, sastanke i teške razgovore. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "vođenje tima, sastanke i teške razgovore", "chapters": [{"id": "voditelje-1", "title": "Pripremi sastanak koji ne traje vječno", "minutes": 6}, {"id": "voditelje-2", "title": "Daj povratnu informaciju bez konflikta", "minutes": 3}, {"id": "voditelje-3", "title": "Delegiraj zadatke jasno", "minutes": 4}, {"id": "voditelje-4", "title": "Riješi sukob u timu", "minutes": 5}, {"id": "voditelje-5", "title": "Postavi ciljeve tima", "minutes": 6}, {"id": "voditelje-6", "title": "Pripremi razgovor jedan na jedan", "minutes": 3}, {"id": "voditelje-7", "title": "Donosi odluke s nepotpunim podacima", "minutes": 4}, {"id": "voditelje-8", "title": "Komuniciraj promjene timu", "minutes": 5}, {"id": "voditelje-9", "title": "Prepoznaj preopterećenog člana tima", "minutes": 6}, {"id": "voditelje-10", "title": "Napravi plan razvoja zaposlenika", "minutes": 3}]}, {"id": "freelancere", "volume": 9, "audience": "freelancere", "title": "AI za freelancere", "category": "Posao i karijera", "bg": "#e8b08a", "fg": "#33200f", "accent": "#7a2e1d", "motif": 8, "description": "Deset praktičnih vodiča za ponude, cijene i odnose s klijentima. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "ponude, cijene i odnose s klijentima", "chapters": [{"id": "freelancere-1", "title": "Napiši ponudu klijentu", "minutes": 3}, {"id": "freelancere-2", "title": "Odredi cijenu bez podcjenjivanja", "minutes": 4}, {"id": "freelancere-3", "title": "Napiši uvjete suradnje u jasnim točkama", "minutes": 5}, {"id": "freelancere-4", "title": "Pronađi nove klijente porukom", "minutes": 6}, {"id": "freelancere-5", "title": "Organiziraj projekte i rokove", "minutes": 3}, {"id": "freelancere-6", "title": "Riješi klijenta koji kasni s plaćanjem", "minutes": 4}, {"id": "freelancere-7", "title": "Napravi predloške za ponavljajuće poslove", "minutes": 5}, {"id": "freelancere-8", "title": "Izgradi osobnu stranicu", "minutes": 6}, {"id": "freelancere-9", "title": "Pripremi se za pregovore", "minutes": 3}, {"id": "freelancere-10", "title": "Planiraj financije slobodnjaka", "minutes": 4}]}, {"id": "promjenu-karijere", "volume": 10, "audience": "promjenu karijere", "title": "AI za promjenu karijere", "category": "Posao i karijera", "bg": "#2f3e33", "fg": "#eef3ea", "accent": "#e07a3f", "motif": 9, "description": "Deset praktičnih vodiča za prijelaz u novo zanimanje bez gubitka dosadašnjeg iskustva. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "prijelaz u novo zanimanje bez gubitka dosadašnjeg iskustva", "chapters": [{"id": "promjenu-karijere-1", "title": "Otkrij prenosive vještine", "minutes": 4}, {"id": "promjenu-karijere-2", "title": "Istraži novo zanimanje realno", "minutes": 5}, {"id": "promjenu-karijere-3", "title": "Napravi plan prekvalifikacije", "minutes": 6}, {"id": "promjenu-karijere-4", "title": "Prepiši životopis za novu branšu", "minutes": 3}, {"id": "promjenu-karijere-5", "title": "Pripremi priču o promjeni karijere", "minutes": 4}, {"id": "promjenu-karijere-6", "title": "Pronađi mentora i zajednicu", "minutes": 5}, {"id": "promjenu-karijere-7", "title": "Napravi prvi projekt u novom polju", "minutes": 6}, {"id": "promjenu-karijere-8", "title": "Usporedi plaće i uvjete rada", "minutes": 3}, {"id": "promjenu-karijere-9", "title": "Prevladaj strah od početka", "minutes": 4}, {"id": "promjenu-karijere-10", "title": "Napravi plan za prvih 90 dana", "minutes": 5}]}, {"id": "male-poduzetnike", "volume": 11, "audience": "male poduzetnike", "title": "AI za male poduzetnike", "category": "Poslovanje", "bg": "#f2c94c", "fg": "#2b2110", "accent": "#a4133c", "motif": 0, "description": "Deset praktičnih vodiča za prodaju, marketing i svakodnevno vođenje malog posla. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "prodaju, marketing i svakodnevno vođenje malog posla", "chapters": [{"id": "male-poduzetnike-1", "title": "Napiši opis proizvoda koji prodaje", "minutes": 5}, {"id": "male-poduzetnike-2", "title": "Odgovori na prigovor kupca", "minutes": 6}, {"id": "male-poduzetnike-3", "title": "Napravi plan objava za mjesec", "minutes": 3}, {"id": "male-poduzetnike-4", "title": "Izračunaj cijenu s maržom", "minutes": 4}, {"id": "male-poduzetnike-5", "title": "Napiši ponudu za uslugu", "minutes": 5}, {"id": "male-poduzetnike-6", "title": "Analiziraj konkurenciju", "minutes": 6}, {"id": "male-poduzetnike-7", "title": "Osmisli akciju bez gubitka", "minutes": 3}, {"id": "male-poduzetnike-8", "title": "Pripremi odgovore na česta pitanja", "minutes": 4}, {"id": "male-poduzetnike-9", "title": "Zatraži recenzije od kupaca", "minutes": 5}, {"id": "male-poduzetnike-10", "title": "Napravi jednostavan poslovni plan", "minutes": 6}]}, {"id": "osnivace", "volume": 12, "audience": "osnivače", "title": "AI za osnivače", "category": "Poslovanje", "bg": "#14453a", "fg": "#e8f3ec", "accent": "#f2c94c", "motif": 1, "description": "Deset praktičnih vodiča za testiranje ideje, tržište i prve korake startupa. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "testiranje ideje, tržište i prve korake startupa", "chapters": [{"id": "osnivace-1", "title": "Testiraj ideju prije ulaganja", "minutes": 6}, {"id": "osnivace-2", "title": "Definiraj ciljnog kupca", "minutes": 3}, {"id": "osnivace-3", "title": "Napiši pitch u jednoj minuti", "minutes": 4}, {"id": "osnivace-4", "title": "Napravi plan minimalnog proizvoda", "minutes": 5}, {"id": "osnivace-5", "title": "Istraži tržište i konkurente", "minutes": 6}, {"id": "osnivace-6", "title": "Pripremi razgovor s investitorom", "minutes": 3}, {"id": "osnivace-7", "title": "Odredi ključne metrike", "minutes": 4}, {"id": "osnivace-8", "title": "Osmisli model prihoda", "minutes": 5}, {"id": "osnivace-9", "title": "Zaposli prvog suradnika", "minutes": 6}, {"id": "osnivace-10", "title": "Planiraj rast bez kaosa", "minutes": 3}]}, {"id": "online-prodaju", "volume": 13, "audience": "online prodaju", "title": "AI za online prodaju", "category": "Poslovanje", "bg": "#7b2d8b", "fg": "#fbf0ff", "accent": "#f2c94c", "motif": 2, "description": "Deset praktičnih vodiča za web trgovinu, opise proizvoda i kampanje. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "web trgovinu, opise proizvoda i kampanje", "chapters": [{"id": "online-prodaju-1", "title": "Napiši naslov proizvoda koji se klika", "minutes": 3}, {"id": "online-prodaju-2", "title": "Poboljšaj opis proizvoda", "minutes": 4}, {"id": "online-prodaju-3", "title": "Napiši e-mail za napuštenu košaricu", "minutes": 5}, {"id": "online-prodaju-4", "title": "Odgovori na negativnu recenziju", "minutes": 6}, {"id": "online-prodaju-5", "title": "Osmisli paketnu ponudu", "minutes": 3}, {"id": "online-prodaju-6", "title": "Analiziraj prodajne podatke", "minutes": 4}, {"id": "online-prodaju-7", "title": "Pripremi kampanju za blagdane", "minutes": 5}, {"id": "online-prodaju-8", "title": "Smanji povrate proizvoda", "minutes": 6}, {"id": "online-prodaju-9", "title": "Napiši stranicu čestih pitanja", "minutes": 3}, {"id": "online-prodaju-10", "title": "Testiraj cijene i popuste", "minutes": 4}]}, {"id": "prodaju", "volume": 14, "audience": "prodaju", "title": "AI za prodaju", "category": "Poslovanje", "bg": "#b3541e", "fg": "#fff3e8", "accent": "#14453a", "motif": 3, "description": "Deset praktičnih vodiča za prodajne razgovore, prigovore i zaključivanje posla. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "prodajne razgovore, prigovore i zaključivanje posla", "chapters": [{"id": "prodaju-1", "title": "Pripremi se za prodajni poziv", "minutes": 4}, {"id": "prodaju-2", "title": "Postavi pitanja koja otkrivaju potrebu", "minutes": 5}, {"id": "prodaju-3", "title": "Odgovori na prigovor da je preskupo", "minutes": 6}, {"id": "prodaju-4", "title": "Napiši poruku nakon sastanka", "minutes": 3}, {"id": "prodaju-5", "title": "Pripremi ponudu po mjeri klijenta", "minutes": 4}, {"id": "prodaju-6", "title": "Pregovaraj bez popuštanja na svemu", "minutes": 5}, {"id": "prodaju-7", "title": "Oživi hladne kontakte", "minutes": 6}, {"id": "prodaju-8", "title": "Pripremi prezentaciju rješenja", "minutes": 3}, {"id": "prodaju-9", "title": "Zatvori prodaju bez pritiska", "minutes": 4}, {"id": "prodaju-10", "title": "Analiziraj izgubljenu prodaju", "minutes": 5}]}, {"id": "solo-poduzetnike", "volume": 15, "audience": "solo poduzetnike", "title": "AI za solo poduzetnike", "category": "Poslovanje", "bg": "#38618c", "fg": "#eaf2fb", "accent": "#f2a65a", "motif": 4, "description": "Deset praktičnih vodiča za posao od jedne osobe: klijente, administraciju i granice. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "posao od jedne osobe: klijente, administraciju i granice", "chapters": [{"id": "solo-poduzetnike-1", "title": "Organiziraj dan bez zaposlenika", "minutes": 5}, {"id": "solo-poduzetnike-2", "title": "Automatiziraj administraciju", "minutes": 6}, {"id": "solo-poduzetnike-3", "title": "Napiši predloške poruka klijentima", "minutes": 3}, {"id": "solo-poduzetnike-4", "title": "Planiraj prihode i troškove", "minutes": 4}, {"id": "solo-poduzetnike-5", "title": "Odredi radno vrijeme i granice", "minutes": 5}, {"id": "solo-poduzetnike-6", "title": "Pronađi suradnike po potrebi", "minutes": 6}, {"id": "solo-poduzetnike-7", "title": "Napravi sustav za upite klijenata", "minutes": 3}, {"id": "solo-poduzetnike-8", "title": "Pripremi godišnji plan poslovanja", "minutes": 4}, {"id": "solo-poduzetnike-9", "title": "Uči nove vještine u hodu", "minutes": 5}, {"id": "solo-poduzetnike-10", "title": "Spriječi izgaranje na poslu", "minutes": 6}]}, {"id": "kreatore-sadrzaja", "volume": 16, "audience": "kreatore sadržaja", "title": "AI za kreatore sadržaja", "category": "Kreativnost", "bg": "#e63946", "fg": "#fff0f1", "accent": "#1d3557", "motif": 5, "description": "Deset praktičnih vodiča za ideje, scenarije i kalendar objava. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "ideje, scenarije i kalendar objava", "chapters": [{"id": "kreatore-sadrzaja-1", "title": "Pronađi ideje za objave", "minutes": 6}, {"id": "kreatore-sadrzaja-2", "title": "Napiši scenarij za kratki video", "minutes": 3}, {"id": "kreatore-sadrzaja-3", "title": "Pretvori jednu ideju u pet formata", "minutes": 4}, {"id": "kreatore-sadrzaja-4", "title": "Napiši naslov koji zaustavlja skrolanje", "minutes": 5}, {"id": "kreatore-sadrzaja-5", "title": "Napravi kalendar sadržaja", "minutes": 6}, {"id": "kreatore-sadrzaja-6", "title": "Analiziraj što publika voli", "minutes": 3}, {"id": "kreatore-sadrzaja-7", "title": "Napiši opis i poziv na akciju", "minutes": 4}, {"id": "kreatore-sadrzaja-8", "title": "Recikliraj stari sadržaj", "minutes": 5}, {"id": "kreatore-sadrzaja-9", "title": "Pripremi suradnju s brendom", "minutes": 6}, {"id": "kreatore-sadrzaja-10", "title": "Izgradi zajednicu oko sadržaja", "minutes": 3}]}, {"id": "dizajnere", "volume": 17, "audience": "dizajnere", "title": "AI za dizajnere", "category": "Kreativnost", "bg": "#f4f1e8", "fg": "#1c1a14", "accent": "#2456c8", "motif": 6, "description": "Deset praktičnih vodiča za koncepte, palete boja i prezentaciju dizajna klijentu. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "koncepte, palete boja i prezentaciju dizajna klijentu", "chapters": [{"id": "dizajnere-1", "title": "Napravi moodboard iz opisa", "minutes": 3}, {"id": "dizajnere-2", "title": "Odaberi paletu boja s razlogom", "minutes": 4}, {"id": "dizajnere-3", "title": "Kritiziraj vlastiti dizajn konstruktivno", "minutes": 5}, {"id": "dizajnere-4", "title": "Pripremi prezentaciju koncepta klijentu", "minutes": 6}, {"id": "dizajnere-5", "title": "Napiši tekstove za sučelje", "minutes": 3}, {"id": "dizajnere-6", "title": "Osmisli varijacije logotipa", "minutes": 4}, {"id": "dizajnere-7", "title": "Pripremi dizajn za različite formate", "minutes": 5}, {"id": "dizajnere-8", "title": "Objasni dizajnersku odluku", "minutes": 6}, {"id": "dizajnere-9", "title": "Napravi sustav komponenti", "minutes": 3}, {"id": "dizajnere-10", "title": "Pripremi portfolio koji priča priču", "minutes": 4}]}, {"id": "video-montazu", "volume": 18, "audience": "video montažu", "title": "AI za video montažu", "category": "Kreativnost", "bg": "#22223b", "fg": "#f2e9e4", "accent": "#e07a3f", "motif": 7, "description": "Deset praktičnih vodiča za scenarij, montažu i objavu videa. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "scenarij, montažu i objavu videa", "chapters": [{"id": "video-montazu-1", "title": "Napravi scenarij i popis kadrova", "minutes": 4}, {"id": "video-montazu-2", "title": "Skrati video bez gubitka priče", "minutes": 5}, {"id": "video-montazu-3", "title": "Napiši titlove i opise", "minutes": 6}, {"id": "video-montazu-4", "title": "Odaberi glazbu i ritam montaže", "minutes": 3}, {"id": "video-montazu-5", "title": "Napravi uvod koji zadržava gledatelja", "minutes": 4}, {"id": "video-montazu-6", "title": "Pretvori dugi video u kratke isječke", "minutes": 5}, {"id": "video-montazu-7", "title": "Pripremi sličicu koja se klika", "minutes": 6}, {"id": "video-montazu-8", "title": "Organiziraj materijal prije montaže", "minutes": 3}, {"id": "video-montazu-9", "title": "Dodaj grafiku i animacije teksta", "minutes": 4}, {"id": "video-montazu-10", "title": "Objavi video s dobrim naslovom", "minutes": 5}]}, {"id": "pisce", "volume": 19, "audience": "pisce", "title": "AI za pisce", "category": "Kreativnost", "bg": "#6d3b47", "fg": "#fbeef2", "accent": "#f2c94c", "motif": 8, "description": "Deset praktičnih vodiča za priče, likove i uređenje teksta bez gubitka vlastitog glasa. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "priče, likove i uređenje teksta bez gubitka vlastitog glasa", "chapters": [{"id": "pisce-1", "title": "Pronađi ideju za priču", "minutes": 5}, {"id": "pisce-2", "title": "Razvij likove koji žive", "minutes": 6}, {"id": "pisce-3", "title": "Napiši uvod koji vuče dalje", "minutes": 3}, {"id": "pisce-4", "title": "Razriješi zaplet bez klišeja", "minutes": 4}, {"id": "pisce-5", "title": "Uredi tekst bez gubitka glasa", "minutes": 5}, {"id": "pisce-6", "title": "Napiši dijalog koji zvuči prirodno", "minutes": 6}, {"id": "pisce-7", "title": "Pripremi nacrt romana ili članka", "minutes": 3}, {"id": "pisce-8", "title": "Prevladaj blokadu pisanja", "minutes": 4}, {"id": "pisce-9", "title": "Napiši sinopsis i pitch", "minutes": 5}, {"id": "pisce-10", "title": "Pripremi tekst za objavu", "minutes": 6}]}, {"id": "drustvene-mreze", "volume": 20, "audience": "društvene mreže", "title": "AI za društvene mreže", "category": "Kreativnost", "bg": "#0f766e", "fg": "#e6f5f2", "accent": "#f2c94c", "motif": 9, "description": "Deset praktičnih vodiča za objave, zajednicu i rast profila bez kopiranja trendova. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "objave, zajednicu i rast profila bez kopiranja trendova", "chapters": [{"id": "drustvene-mreze-1", "title": "Napravi plan objava za tjedan", "minutes": 6}, {"id": "drustvene-mreze-2", "title": "Napiši objavu za svaku mrežu drukčije", "minutes": 3}, {"id": "drustvene-mreze-3", "title": "Odgovori na komentare s karakterom", "minutes": 4}, {"id": "drustvene-mreze-4", "title": "Osmisli seriju objava", "minutes": 5}, {"id": "drustvene-mreze-5", "title": "Analiziraj statistiku profila", "minutes": 6}, {"id": "drustvene-mreze-6", "title": "Pripremi profil koji objašnjava tko si", "minutes": 3}, {"id": "drustvene-mreze-7", "title": "Iskoristi trend bez kopiranja", "minutes": 4}, {"id": "drustvene-mreze-8", "title": "Napiši poruku za suradnju", "minutes": 5}, {"id": "drustvene-mreze-9", "title": "Pretvori pratitelje u zajednicu", "minutes": 6}, {"id": "drustvene-mreze-10", "title": "Planiraj pauzu bez gubitka publike", "minutes": 3}]}, {"id": "roditelje", "volume": 21, "audience": "roditelje", "title": "AI za roditelje", "category": "Svakodnevni život", "bg": "#e07a3f", "fg": "#fff6ea", "accent": "#5b2a86", "motif": 0, "description": "Deset praktičnih vodiča za obiteljski život, školu i razgovore s djecom. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "obiteljski život, školu i razgovore s djecom", "chapters": [{"id": "roditelje-1", "title": "Objasni djetetu tešku temu", "minutes": 3}, {"id": "roditelje-2", "title": "Napravi plan obiteljskog tjedna", "minutes": 4}, {"id": "roditelje-3", "title": "Osmisli aktivnosti bez ekrana", "minutes": 5}, {"id": "roditelje-4", "title": "Pripremi se za roditeljski sastanak", "minutes": 6}, {"id": "roditelje-5", "title": "Pomogni s domaćom zadaćom bez rješavanja", "minutes": 3}, {"id": "roditelje-6", "title": "Postavi pravila za ekrane", "minutes": 4}, {"id": "roditelje-7", "title": "Pripremi rođendansku proslavu", "minutes": 5}, {"id": "roditelje-8", "title": "Razgovaraj o osjećajima s djetetom", "minutes": 6}, {"id": "roditelje-9", "title": "Organiziraj obiteljske financije", "minutes": 3}, {"id": "roditelje-10", "title": "Napravi priču za laku noć", "minutes": 4}]}, {"id": "putnike", "volume": 22, "audience": "putnike", "title": "AI za putnike", "category": "Svakodnevni život", "bg": "#1b7f8e", "fg": "#e8f6f8", "accent": "#f2c94c", "motif": 1, "description": "Deset praktičnih vodiča za planiranje putovanja, budžet i snalaženje na destinaciji. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "planiranje putovanja, budžet i snalaženje na destinaciji", "chapters": [{"id": "putnike-1", "title": "Napravi itinerar po mjeri", "minutes": 4}, {"id": "putnike-2", "title": "Pronađi smještaj prema budžetu", "minutes": 5}, {"id": "putnike-3", "title": "Spakiraj se bez zaboravljanja", "minutes": 6}, {"id": "putnike-4", "title": "Nauči ključne fraze destinacije", "minutes": 3}, {"id": "putnike-5", "title": "Planiraj prijevoz gradom", "minutes": 4}, {"id": "putnike-6", "title": "Pronađi hranu koju lokalci vole", "minutes": 5}, {"id": "putnike-7", "title": "Pripremi plan B za loše vrijeme", "minutes": 6}, {"id": "putnike-8", "title": "Putuj s djecom bez stresa", "minutes": 3}, {"id": "putnike-9", "title": "Napravi budžet putovanja", "minutes": 4}, {"id": "putnike-10", "title": "Zabilježi putovanje u dnevnik", "minutes": 5}]}, {"id": "starije-osobe", "volume": 23, "audience": "starije osobe", "title": "AI za starije osobe", "category": "Svakodnevni život", "bg": "#8a6d3b", "fg": "#fdf6e3", "accent": "#14453a", "motif": 2, "description": "Deset praktičnih vodiča za tehnologiju, sigurnost na internetu i svakodnevne obaveze. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "tehnologiju, sigurnost na internetu i svakodnevne obaveze", "chapters": [{"id": "starije-osobe-1", "title": "Nauči koristiti pametni telefon", "minutes": 5}, {"id": "starije-osobe-2", "title": "Prepoznaj prijevaru u poruci", "minutes": 6}, {"id": "starije-osobe-3", "title": "Organiziraj lijekove i termine", "minutes": 3}, {"id": "starije-osobe-4", "title": "Napiši poruku obitelji", "minutes": 4}, {"id": "starije-osobe-5", "title": "Pronađi vježbe primjerene dobi", "minutes": 5}, {"id": "starije-osobe-6", "title": "Sačuvaj obiteljske priče", "minutes": 6}, {"id": "starije-osobe-7", "title": "Koristi video pozive s unucima", "minutes": 3}, {"id": "starije-osobe-8", "title": "Planiraj tjedni jelovnik", "minutes": 4}, {"id": "starije-osobe-9", "title": "Razumij račun ili ugovor", "minutes": 5}, {"id": "starije-osobe-10", "title": "Pronađi hobi i društvo", "minutes": 6}]}, {"id": "osobne-financije", "volume": 24, "audience": "osobne financije", "title": "AI za osobne financije", "category": "Svakodnevni život", "bg": "#14532d", "fg": "#eef7e8", "accent": "#e9c46a", "motif": 3, "description": "Deset praktičnih vodiča za budžet, štednju, dugove i osnove ulaganja. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "budžet, štednju, dugove i osnove ulaganja", "chapters": [{"id": "osobne-financije-1", "title": "Napravi mjesečni budžet", "minutes": 6}, {"id": "osobne-financije-2", "title": "Pronađi troškove koji cure", "minutes": 3}, {"id": "osobne-financije-3", "title": "Planiraj otplatu duga", "minutes": 4}, {"id": "osobne-financije-4", "title": "Uštedi za hitne slučajeve", "minutes": 5}, {"id": "osobne-financije-5", "title": "Usporedi ponude banke", "minutes": 6}, {"id": "osobne-financije-6", "title": "Planiraj veliku kupnju", "minutes": 3}, {"id": "osobne-financije-7", "title": "Razumij kamate i kredite", "minutes": 4}, {"id": "osobne-financije-8", "title": "Pripremi poreznu prijavu", "minutes": 5}, {"id": "osobne-financije-9", "title": "Postavi financijske ciljeve", "minutes": 6}, {"id": "osobne-financije-10", "title": "Nauči osnove ulaganja", "minutes": 3}]}, {"id": "produktivnost", "volume": 25, "audience": "produktivnost", "title": "AI za produktivnost", "category": "Svakodnevni život", "bg": "#334155", "fg": "#eef2f7", "accent": "#f2a65a", "motif": 4, "description": "Deset praktičnih vodiča za prioritete, fokus i navike koje drže vodu. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "prioritete, fokus i navike koje drže vodu", "chapters": [{"id": "produktivnost-1", "title": "Organiziraj dan u tri prioriteta", "minutes": 3}, {"id": "produktivnost-2", "title": "Isprazni glavu u popis zadataka", "minutes": 4}, {"id": "produktivnost-3", "title": "Radi u fokusiranim blokovima", "minutes": 5}, {"id": "produktivnost-4", "title": "Reci ne bez grižnje savjesti", "minutes": 6}, {"id": "produktivnost-5", "title": "Uredi digitalni nered", "minutes": 3}, {"id": "produktivnost-6", "title": "Napravi večernju rutinu", "minutes": 4}, {"id": "produktivnost-7", "title": "Planiraj tjedan u 30 minuta", "minutes": 5}, {"id": "produktivnost-8", "title": "Prevladaj odgađanje zadatka", "minutes": 6}, {"id": "produktivnost-9", "title": "Prati navike bez opsesije", "minutes": 3}, {"id": "produktivnost-10", "title": "Reflektiraj tjedan i prilagodi plan", "minutes": 4}]}, {"id": "apsolutne-pocetnike", "volume": 26, "audience": "apsolutne početnike", "title": "AI za apsolutne početnike", "category": "Vještine budućnosti", "bg": "#f2c94c", "fg": "#2b2110", "accent": "#2456c8", "motif": 5, "description": "Deset praktičnih vodiča za prve korake s umjetnom inteligencijom, bez žargona. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "prve korake s umjetnom inteligencijom, bez žargona", "chapters": [{"id": "apsolutne-pocetnike-1", "title": "Što je AI, objašnjeno jednostavno", "minutes": 4}, {"id": "apsolutne-pocetnike-2", "title": "Postavi prvo dobro pitanje", "minutes": 5}, {"id": "apsolutne-pocetnike-3", "title": "Napiši prompt koji radi", "minutes": 6}, {"id": "apsolutne-pocetnike-4", "title": "Provjeri je li odgovor točan", "minutes": 3}, {"id": "apsolutne-pocetnike-5", "title": "Koristi AI na mobitelu", "minutes": 4}, {"id": "apsolutne-pocetnike-6", "title": "Zaštiti privatnost u razgovorima", "minutes": 5}, {"id": "apsolutne-pocetnike-7", "title": "Prepoznaj pogreške i halucinacije", "minutes": 6}, {"id": "apsolutne-pocetnike-8", "title": "Koristi AI za svakodnevne zadatke", "minutes": 3}, {"id": "apsolutne-pocetnike-9", "title": "Nauči razliku među alatima", "minutes": 4}, {"id": "apsolutne-pocetnike-10", "title": "Napravi svoj prvi AI projekt", "minutes": 5}]}, {"id": "automatizaciju", "volume": 27, "audience": "automatizaciju", "title": "AI za automatizaciju", "category": "Vještine budućnosti", "bg": "#3b2d8f", "fg": "#efecff", "accent": "#f2a65a", "motif": 6, "description": "Deset praktičnih vodiča za povezivanje aplikacija i uklanjanje ponavljajućih zadataka. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "povezivanje aplikacija i uklanjanje ponavljajućih zadataka", "chapters": [{"id": "automatizaciju-1", "title": "Pronađi zadatke za automatizaciju", "minutes": 5}, {"id": "automatizaciju-2", "title": "Poveži aplikacije bez koda", "minutes": 6}, {"id": "automatizaciju-3", "title": "Automatiziraj e-mail obavijesti", "minutes": 3}, {"id": "automatizaciju-4", "title": "Napravi automatski izvještaj", "minutes": 4}, {"id": "automatizaciju-5", "title": "Organiziraj datoteke automatski", "minutes": 5}, {"id": "automatizaciju-6", "title": "Postavi podsjetnike koji rade sami", "minutes": 6}, {"id": "automatizaciju-7", "title": "Automatiziraj objave na mrežama", "minutes": 3}, {"id": "automatizaciju-8", "title": "Provjeri automatizaciju prije puštanja", "minutes": 4}, {"id": "automatizaciju-9", "title": "Mjeri uštedu vremena", "minutes": 5}, {"id": "automatizaciju-10", "title": "Održavaj sustav bez kaosa", "minutes": 6}]}, {"id": "no-code-graditelje", "volume": 28, "audience": "no-code graditelje", "title": "AI za no-code graditelje", "category": "Vještine budućnosti", "bg": "#0e7c61", "fg": "#e6f5ef", "accent": "#f2c94c", "motif": 7, "description": "Deset praktičnih vodiča za izradu aplikacija i stranica bez programiranja. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "izradu aplikacija i stranica bez programiranja", "chapters": [{"id": "no-code-graditelje-1", "title": "Osmisli aplikaciju bez programiranja", "minutes": 6}, {"id": "no-code-graditelje-2", "title": "Napravi bazu podataka za projekt", "minutes": 3}, {"id": "no-code-graditelje-3", "title": "Dizajniraj zaslone aplikacije", "minutes": 4}, {"id": "no-code-graditelje-4", "title": "Poveži formu s tablicom", "minutes": 5}, {"id": "no-code-graditelje-5", "title": "Objavi stranicu bez koda", "minutes": 6}, {"id": "no-code-graditelje-6", "title": "Testiraj aplikaciju s korisnicima", "minutes": 3}, {"id": "no-code-graditelje-7", "title": "Dodaj plaćanje i prijave", "minutes": 4}, {"id": "no-code-graditelje-8", "title": "Automatiziraj obavijesti u aplikaciji", "minutes": 5}, {"id": "no-code-graditelje-9", "title": "Pripremi aplikaciju za objavu", "minutes": 6}, {"id": "no-code-graditelje-10", "title": "Razvijaj proizvod prema povratnim informacijama", "minutes": 3}]}, {"id": "analizu-podataka", "volume": 29, "audience": "analizu podataka", "title": "AI za analizu podataka", "category": "Vještine budućnosti", "bg": "#7c2d12", "fg": "#fff1e6", "accent": "#e9c46a", "motif": 8, "description": "Deset praktičnih vodiča za tablice, grafikone i zaključke iz brojki. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "tablice, grafikone i zaključke iz brojki", "chapters": [{"id": "analizu-podataka-1", "title": "Postavi pravo pitanje podacima", "minutes": 3}, {"id": "analizu-podataka-2", "title": "Očisti tablicu od pogrešaka", "minutes": 4}, {"id": "analizu-podataka-3", "title": "Napravi grafikon koji objašnjava", "minutes": 5}, {"id": "analizu-podataka-4", "title": "Pronađi trendove u podacima", "minutes": 6}, {"id": "analizu-podataka-5", "title": "Usporedi razdoblja i skupine", "minutes": 3}, {"id": "analizu-podataka-6", "title": "Provjeri zaključke prije odluke", "minutes": 4}, {"id": "analizu-podataka-7", "title": "Napiši izvještaj iz brojki", "minutes": 5}, {"id": "analizu-podataka-8", "title": "Napravi nadzornu ploču", "minutes": 6}, {"id": "analizu-podataka-9", "title": "Razumij prosjek, medijan i odstupanja", "minutes": 3}, {"id": "analizu-podataka-10", "title": "Prezentiraj podatke ne-tehničkoj publici", "minutes": 4}]}, {"id": "osobni-brend", "volume": 30, "audience": "osobni brend", "title": "AI za osobni brend", "category": "Vještine budućnosti", "bg": "#9d2449", "fg": "#fdeef3", "accent": "#f2c94c", "motif": 9, "description": "Deset praktičnih vodiča za vidljivost, sadržaj i mrežu kontakata u svojoj struci. Svako poglavlje donosi gotov prompt na hrvatskom koji možeš kopirati i odmah isprobati — bez teorije koja ne vodi nikamo.", "focus": "vidljivost, sadržaj i mrežu kontakata u svojoj struci", "chapters": [{"id": "osobni-brend-1", "title": "Definiraj po čemu te pamte", "minutes": 4}, {"id": "osobni-brend-2", "title": "Napiši bio koji zvuči kao ti", "minutes": 5}, {"id": "osobni-brend-3", "title": "Odaberi teme za objave", "minutes": 6}, {"id": "osobni-brend-4", "title": "Podijeli znanje bez hvalisanja", "minutes": 3}, {"id": "osobni-brend-5", "title": "Napravi profil na LinkedInu", "minutes": 4}, {"id": "osobni-brend-6", "title": "Pripremi se za javni nastup", "minutes": 5}, {"id": "osobni-brend-7", "title": "Izgradi mrežu kontakata", "minutes": 6}, {"id": "osobni-brend-8", "title": "Pretvori iskustvo u sadržaj", "minutes": 3}, {"id": "osobni-brend-9", "title": "Mjeri rast bez opsesije brojkama", "minutes": 4}, {"id": "osobni-brend-10", "title": "Ostani dosljedan godinu dana", "minutes": 5}]}];
+const CATEGORIES = ["Obrazovanje", "Posao i karijera", "Poslovanje", "Kreativnost", "Svakodnevni život", "Vještine budućnosti"];
+
+const CATEGORY_NOTES = {
+  "Obrazovanje": "U obrazovanju AI radi najbolje kao sugovornik koji postavlja pitanja i daje povratnu informaciju, a ne kao stroj koji umjesto tebe odradi posao. Zadrži vlastitu prosudbu o tome što je točno i primjereno dobi i razini.",
+  "Posao i karijera": "Na poslu vrijedi pravilo: AI priprema nacrt, ti donosiš odluku. Provjeri imena, brojke i rokove prije slanja, i ne unosi povjerljive podatke tvrtke u alate koji za to nisu odobreni.",
+  "Poslovanje": "U poslovanju svaki AI prijedlog provjeri kroz brojke: koliko košta, koliko donosi i što se događa ako ne uspije. Kreni od male verzije, izmjeri rezultat, pa tek onda širi.",
+  "Kreativnost": "Kod kreativnog rada AI je dobar za količinu ideja, a ti si zadužen za ukus. Zatraži više varijanti nego što ti treba, pa biraj, kombiniraj i prerađuj dok ne zvuči kao ti.",
+  "Svakodnevni život": "Za svakodnevne teme AI je praktičan pomoćnik, ali kod zdravlja, prava i financija njegove odgovore tretiraj kao pripremu za razgovor sa stručnjakom, ne kao konačnu riječ.",
+  "Vještine budućnosti": "Vještine budućnosti grade se malim projektima, ne čitanjem o njima. Svako poglavlje završi nečim konkretnim što možeš pokazati, pa makar to bila jedna stranica ili tablica."
+};
+const TIPS = [
+  "Najbolji rezultati dolaze kad AI-u daš primjer onoga što želiš. Jedan dobar primjer vrijedi više od deset pridjeva.",
+  "Ako je prvi odgovor osrednji, nemoj kretati ispočetka — reci što točno ne valja i zatraži novu verziju. Druga i treća iteracija obično su najbolje.",
+  "Zatraži od AI-a da ti prvo postavi pitanja umjesto da odmah odgovara. Tako ćeš dobiti rješenje za svoju situaciju, a ne općenit savjet.",
+  "Veliki zadatak podijeli na korake i radi jedan po jedan. AI je puno precizniji na malom, jasnom zadatku nego na cijelom projektu odjednom.",
+  "Uvijek navedi za koga je rezultat i u kojem tonu treba biti. „Za početnika, prijateljski“ daje potpuno drukčiji odgovor od „za stručnjaka, formalno“.",
+  "Kad nešto ne razumiješ, zatraži objašnjenje „kao da imam dvanaest godina“, pa tek onda stručniju verziju. Nije sramota — to je najbrži put do razumijevanja.",
+  "Sačuvaj promptove koji su ti dobro radili. Nakon mjesec dana imat ćeš vlastitu zbirku provjerenih predložaka za poslove koji se ponavljaju.",
+  "Provjeri činjenice, imena i brojke izvan AI razgovora. AI zvuči uvjerljivo i kad griješi, pa je tvoja provjera zadnji korak, ne opcija.",
+  "Zatraži dvije ili tri varijante i usporedi ih. Biranje između konkretnih opcija lakše je nego smišljanje od nule.",
+  "Na kraju razgovora zatraži sažetak u tri rečenice i popis sljedećih koraka. Tako ništa važno ne ostane zakopano u dugom razgovoru."
+];
+const FORMATS = [
+  "odgovor u jasnim koracima, svaki korak u jednoj do dvije rečenice",
+  "kratku tablicu koju mogu odmah koristiti",
+  "tri varijante — kratku, srednju i detaljnu — da mogu birati",
+  "popis s primjerima za svaku točku",
+  "nacrt koji mogu doraditi, s označenim mjestima gdje trebam upisati svoje podatke",
+  "pitanja i odgovore na ono što će me vjerojatno pitati",
+  "plan po danima ili tjednima, s realnim trajanjem svakog koraka",
+  "prije–poslije primjer: kako izgleda loša, a kako dobra verzija",
+  "kontrolni popis (checklistu) koju mogu označavati kako napredujem",
+  "kratak tekst spreman za slanje, bez dodatnih objašnjenja"
+];
+function chapterContent(book, chapter, index) {
+  const task = chapter.title.charAt(0).toLowerCase() + chapter.title.slice(1);
+  const format = FORMATS[index % FORMATS.length];
+  const tip = TIPS[(book.volume + index) % TIPS.length];
+  const note = CATEGORY_NOTES[book.category] || "";
+  const intro = [
+    "Ovo poglavlje pomaže ti da uz AI " + task + " — brže i kvalitetnije nego da krećeš od praznog lista. Ne treba ti nikakav poseban alat: dovoljan je bilo koji AI asistent, a gotov prompt u nastavku samo kopiraj i prilagodi svojim podacima.",
+    "Ključ je u kontekstu koji daješ. Umjesto općenitog pitanja, AI-u reci tko si, za koga je rezultat, što već imaš i kako želiš da izgleda gotov proizvod. Što je kontekst konkretniji, to će manje morati nagađati — a ti ćeš manje morati prepravljati.",
+    note
+  ];
+  const prompt = [
+    "Pomozi mi da " + task + ".",
+    "",
+    "Moj kontekst: [upiši ukratko svoju situaciju — tko si, za koga je ovo i što već imaš pripremljeno]",
+    "Cilj: [upiši što želiš postići i do kada]",
+    "",
+    "Prije nego što odgovoriš, postavi mi do tri kratka pitanja ako ti nešto nedostaje.",
+    "Zatim mi daj " + format + ".",
+    "Piši na hrvatskom, konkretno i bez floskula. Gdje trebaš moje podatke, ostavi oznaku u uglatim zagradama.",
+    "Na kraju mi predloži jedan sljedeći korak koji mogu napraviti danas."
+  ].join("\n");
+  const checklist = [
+    "Pripremi kontekst: zapiši u dvije-tri rečenice svoju situaciju i cilj prije nego što otvoriš AI alat.",
+    "Kopiraj prompt iz ovog poglavlja i zamijeni oznake u zagradama svojim podacima.",
+    "Pročitaj odgovor kritički: provjeri činjenice i izbaci sve što ne zvuči kao ti.",
+    "Zatraži jednu doradu („kraće“, „konkretnije“, „drugim tonom“) i tek onda upotrijebi rezultat."
+  ];
+  return { intro, tip, prompt, checklist };
+}
+
+// --- Stanje: spremljene knjige i dovršena poglavlja čuvaju se u pregledniku ---
+const LS_SAVED = "ai-prirucnici-saved";
+const LS_DONE = "ai-prirucnici-done";
+function loadSet(key) {
+  try { return new Set(JSON.parse(localStorage.getItem(key) || "[]")); }
+  catch (e) { return new Set(); }
+}
+const savedIds = loadSet(LS_SAVED);
+const doneIds = loadSet(LS_DONE);
+function persist() {
+  try {
+    localStorage.setItem(LS_SAVED, JSON.stringify([...savedIds]));
+    localStorage.setItem(LS_DONE, JSON.stringify([...doneIds]));
+  } catch (e) { /* privatni način rada i sl. — stranica i dalje radi */ }
+  document.getElementById("saved-count").textContent = String(savedIds.size);
+}
+
+const TOTAL_CHAPTERS = BOOKS.reduce((n, b) => n + b.chapters.length, 0);
+let query = "";
+let category = "Sve";
+let fontScale = 1;
+let checkedSteps = new Set();
+let copied = false;
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function bookById(id) { return BOOKS.find((b) => b.id === id) || BOOKS[0]; }
+function doneInBook(book) { return book.chapters.filter((c) => doneIds.has(c.id)).length; }
+function pad(n) { return String(n).padStart(2, "0"); }
+
+const ICONS = {
+  bookmark: (filled) => '<svg width="17" height="17" viewBox="0 0 24 24" fill="' + (filled ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
+  check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  checkSm: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  arrowL: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>',
+  arrowR: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+  clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  book: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  stamp: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M19 22v-4a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v4"/><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg>',
+  search: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  chevron: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+  bulb: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>',
+  copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  download: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>',
+  minus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>',
+  plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>'
+};
+
+function motifSvg(book) {
+  const fg = book.fg, accent = book.accent;
+  switch (book.motif) {
+    case 0: return '<svg viewBox="0 0 100 80" aria-hidden="true"><polygon points="50,8 92,72 8,72" fill="none" stroke="' + fg + '" stroke-width="2" opacity="0.85"/><line x1="50" y1="8" x2="50" y2="72" stroke="' + fg + '" stroke-width="1.5" opacity="0.6"/><line x1="8" y1="72" x2="74" y2="30" stroke="' + fg + '" stroke-width="1.5" opacity="0.6"/><circle cx="74" cy="30" r="5" fill="' + accent + '"/></svg>';
+    case 1: return '<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 72 C35 55 18 50 6 52 L6 18 C20 16 38 20 50 32 C62 20 80 16 94 18 L94 52 C82 50 65 55 50 72 Z" fill="' + fg + '" opacity="0.9"/><circle cx="50" cy="26" r="9" fill="' + accent + '"/></svg>';
+    case 2: return '<svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="50" cy="40" r="30" fill="none" stroke="' + fg + '" stroke-width="2"/><circle cx="50" cy="40" r="18" fill="none" stroke="' + fg + '" stroke-width="1.5" opacity="0.6"/><circle cx="50" cy="40" r="6" fill="' + accent + '"/></svg>';
+    case 3: return '<svg viewBox="0 0 100 80" aria-hidden="true"><rect x="8" y="14" width="52" height="34" rx="6" fill="' + fg + '"/><polygon points="24,48 24,62 40,48" fill="' + fg + '"/><rect x="42" y="34" width="50" height="32" rx="6" fill="' + accent + '"/><polygon points="78,66 78,78 64,66" fill="' + accent + '"/></svg>';
+    case 4: return '<svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="74" cy="22" r="14" fill="' + accent + '"/><rect x="10" y="58" width="12" height="16" fill="' + fg + '"/><rect x="30" y="46" width="12" height="28" fill="' + fg + '"/><rect x="50" y="34" width="12" height="40" fill="' + fg + '"/><rect x="70" y="22" width="12" height="52" fill="' + fg + '"/></svg>';
+    case 5: return '<svg viewBox="0 0 100 80" aria-hidden="true"><polyline points="6,64 30,44 48,54 72,26 94,14" fill="none" stroke="' + accent + '" stroke-width="4" stroke-linecap="round"/><circle cx="94" cy="14" r="5" fill="' + fg + '"/></svg>';
+    case 6: return '<svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="50" cy="40" rx="42" ry="26" fill="none" stroke="' + fg + '" stroke-width="2"/><line x1="18" y1="62" x2="82" y2="18" stroke="' + accent + '" stroke-width="4" stroke-linecap="round"/></svg>';
+    case 7: return '<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M14 72 L14 40 Q14 16 40 16 L66 16" fill="none" stroke="' + fg + '" stroke-width="10"/><polygon points="62,4 90,16 62,28" fill="' + accent + '"/></svg>';
+    case 8: {
+      let rects = "";
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+        const hot = (r + c) % 3 === 0;
+        rects += '<rect x="' + (8 + c * 22) + '" y="' + (10 + r * 22) + '" width="16" height="16" rx="3" fill="' + (hot ? accent : fg) + '" opacity="' + (hot ? 1 : 0.75) + '"/>';
+      }
+      return '<svg viewBox="0 0 100 80" aria-hidden="true">' + rects + "</svg>";
+    }
+    default: return '<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M4 26 Q18 12 32 26 T60 26 T88 26" fill="none" stroke="' + fg + '" stroke-width="3"/><path d="M4 46 Q18 32 32 46 T60 46 T88 46" fill="none" stroke="' + accent + '" stroke-width="3"/><path d="M4 66 Q18 52 32 66 T60 66 T88 66" fill="none" stroke="' + fg + '" stroke-width="3" opacity="0.6"/></svg>';
+  }
+}
+
+function coverHtml(book) {
+  const saved = savedIds.has(book.id);
+  return '<div class="cover-wrap">' +
+    '<button type="button" class="cover" data-action="open-book" data-book="' + book.id + '" aria-label="Otvori knjigu ' + esc(book.title) + '">' +
+      '<span class="book" style="background-color:' + book.bg + ';color:' + book.fg + '">' +
+        '<span class="spine"></span><span class="spine2"></span>' +
+        '<span class="top"><span>SVEZAK ' + pad(book.volume) + '</span><span class="yr">2027.</span></span>' +
+        '<span><span class="ai-za" style="display:block">AI za</span><h3>' + esc(book.audience) + "</h3></span>" +
+        '<span class="motif" style="display:block">' + motifSvg(book) + "</span>" +
+        '<span class="coll">ZBIRKA AI PRIRUČNIKA</span>' +
+      "</span>" +
+    "</button>" +
+    '<button type="button" class="bookmark-btn" data-action="toggle-saved" data-book="' + book.id + '" aria-pressed="' + saved + '" aria-label="' + (saved ? "Ukloni " + esc(book.title) + " iz spremljenih" : "Spremi " + esc(book.title)) + '">' + ICONS.bookmark(saved) + "</button>" +
+    '<div class="shelf" aria-hidden="true"></div>' +
+  "</div>";
+}
+
+function libraryResultsHtml() {
+  const q = query.trim().toLowerCase();
+  const visible = BOOKS.filter((b) => {
+    if (category !== "Sve" && b.category !== category) return false;
+    if (!q) return true;
+    return b.title.toLowerCase().includes(q) || b.category.toLowerCase().includes(q) ||
+      b.chapters.some((c) => c.title.toLowerCase().includes(q));
+  });
+  const matches = q
+    ? BOOKS.flatMap((b) => b.chapters.map((c, i) => ({ book: b, chapter: c, index: i })))
+        .filter((m) => m.chapter.title.toLowerCase().includes(q)).slice(0, 12)
+    : [];
+  let html = "";
+  if (matches.length) {
+    html += '<section class="matches" aria-label="Poglavlja koja odgovaraju pretrazi"><h2>Poglavlja za „' + esc(query.trim()) + '“</h2><ul>' +
+      matches.map((m) =>
+        '<li><button type="button" data-action="open-chapter" data-book="' + m.book.id + '" data-index="' + m.index + '">' +
+          '<span class="swatch" style="background-color:' + m.book.bg + '" aria-hidden="true"></span>' +
+          '<span style="flex:1;min-width:0"><span class="t">' + esc(m.chapter.title) + '</span>' +
+          '<span class="m">' + esc(m.book.title) + " · " + m.chapter.minutes + " min</span></span>" +
+          ICONS.chevron +
+        "</button></li>").join("") +
+      "</ul></section>";
+  }
+  if (!visible.length) {
+    html += '<p class="empty">Nema knjiga za tu pretragu. <button type="button" data-action="reset-filter">Prikaži sve</button></p>';
+  } else {
+    html += '<section class="grid" aria-label="Knjige">' + visible.map(coverHtml).join("") + "</section>";
+  }
+  html += '<p class="statsline" style="text-align:center">' + visible.length + " od " + BOOKS.length + " knjiga · " + TOTAL_CHAPTERS +
+    " poglavlja · 6 kategorija — sve besplatno, bez prijave" +
+    (doneIds.size ? " · dovršio/la si " + doneIds.size + " poglavlja" : "") + "</p>";
+  return html;
+}
+
+function libraryHtml() {
+  const chips = ["Sve", ...CATEGORIES].map((cat) => {
+    const count = cat === "Sve" ? BOOKS.length : BOOKS.filter((b) => b.category === cat).length;
+    return '<button type="button" data-action="category" data-cat="' + esc(cat) + '" aria-pressed="' + (category === cat) + '"' +
+      (category === cat ? ' class="active"' : "") + ">" + esc(cat) + ' <span class="n">' + count + "</span></button>";
+  }).join("");
+  return '<section class="hero">' +
+      '<p class="kicker">IZDANJE 2027. · BESPLATNO</p>' +
+      '<h1>Trideset knjiga. <em>Tri stotine</em> praktičnih vodiča.</h1>' +
+      '<p class="sub">AI priručnici na hrvatskom za učenike, nastavnike, poduzetnike i sve znatiželjne — svako poglavlje s gotovim promptom koji kopiraš i odmah koristiš.</p>' +
+      '<div class="searchbox">' + ICONS.search +
+        '<input id="search" type="search" value="' + esc(query) + '" aria-label="Pretraži knjige i poglavlja" placeholder="Pretraži knjige i poglavlja… npr. životopis, kviz, putovanje">' +
+        "<kbd>/</kbd></div>" +
+      '<div class="chips" role="group" aria-label="Filter kategorija">' + chips + "</div>" +
+    "</section>" +
+    '<div id="results">' + libraryResultsHtml() + "</div>" +
+    '<section class="share" aria-label="Slika za dijeljenje zbirke">' +
+      '<img src="preview.jpg" alt="AI priručnici — polica s pet šarenih knjiga, 30 knjiga i 300 praktičnih vodiča na hrvatskom jeziku" width="1200" height="630" loading="lazy">' +
+      "<div><h2>Podijeli <em class=\"accent-em\">zbirku</em></h2>" +
+      "<p>Ova se slika prikazuje kad poveznicu na zbirku podijeliš s kolegama — u porukama, na društvenim mrežama i u objavama.</p>" +
+      '<a class="dl" href="preview.jpg" download="preview.jpg">' + ICONS.download + " Preuzmi preview sliku</a></div>" +
+    "</section>";
+}
+
+function savedHtml() {
+  const saved = BOOKS.filter((b) => savedIds.has(b.id));
+  let html = '<div class="page"><h1>Spremljene <em class="accent-em">knjige</em></h1>' +
+    '<p class="lede">Tvoja polica za kasnije — ' + saved.length + " knjiga.</p>";
+  if (!saved.length) {
+    html += '<div class="empty">' + ICONS.bookmark(false) +
+      "<p>Još nisi spremio/la nijednu knjigu. Dodirni oznaku na naslovnici i knjiga će te čekati ovdje.</p>" +
+      '<button type="button" class="btn primary" data-action="nav" data-view="library" style="margin-top:1rem">Razgledaj biblioteku</button></div>';
+  } else {
+    html += '<section class="grid" style="margin-top:2.5rem" aria-label="Spremljene knjige">' + saved.map(coverHtml).join("") + "</section>";
+  }
+  return html + "</div>";
+}
+
+function passportHtml() {
+  const completedBooks = BOOKS.filter((b) => doneInBook(b) === b.chapters.length).length;
+  const pct = Math.round((doneIds.size / TOTAL_CHAPTERS) * 100);
+  const stamps = BOOKS.map((book) => {
+    const done = doneInBook(book);
+    const complete = done === book.chapters.length;
+    return '<button type="button" class="stamp' + (complete ? " complete" : "") + '" data-action="open-book" data-book="' + book.id + '"' +
+      ' aria-label="' + esc(book.title) + ": " + done + " od " + book.chapters.length + " poglavlja" + (complete ? ", pečat osvojen" : "") + '">' +
+      '<span class="seal"' + (complete ? ' style="border-color:' + book.bg + '"' : "") + ">" +
+        (complete ? ICONS.check.replace('width="18" height="18"', 'width="26" height="26"') : '<span class="frac">' + done + "/" + book.chapters.length + "</span>") +
+        "<span>" + (complete ? "DOVRŠENO" : "U TIJEKU") + "</span></span>" +
+      '<span class="bt">' + esc(book.title) + "</span>" +
+      '<span class="bm">Svezak ' + pad(book.volume) + " · " + esc(book.category) + "</span></button>";
+  }).join("");
+  return '<div class="page"><p class="kicker">ZBIRKA AI PRIRUČNIKA · 2027.</p>' +
+    '<h1 style="margin-top:.75rem">Moja <em class="accent-em">putovnica</em></h1>' +
+    '<p class="lede">Svaka dovršena knjiga donosi pečat. Dovrši svih deset poglavlja i pečat je tvoj.</p>' +
+    '<div class="passport-stats">' +
+      '<div class="stat"><p class="v">' + completedBooks + " / " + BOOKS.length + '</p><p class="l">Dovršene knjige</p></div>' +
+      '<div class="stat"><p class="v">' + doneIds.size + " / " + TOTAL_CHAPTERS + '</p><p class="l">Dovršena poglavlja</p></div>' +
+      '<div class="stat"><p class="v">' + pct + ' %</p><p class="l">Ukupan napredak</p></div>' +
+    "</div>" +
+    '<div class="big-bar" role="progressbar" aria-valuenow="' + doneIds.size + '" aria-valuemin="0" aria-valuemax="' + TOTAL_CHAPTERS + '" aria-label="Ukupan napredak"><i style="width:' + (doneIds.size / TOTAL_CHAPTERS) * 100 + '%"></i></div>' +
+    '<section class="stamps" aria-label="Pečati po knjigama">' + stamps + "</section></div>";
+}
+
+function bookHtml(book) {
+  const done = doneInBook(book);
+  const pct = Math.round((done / book.chapters.length) * 100);
+  const totalMinutes = book.chapters.reduce((n, c) => n + c.minutes, 0);
+  const nextIndex = book.chapters.findIndex((c) => !doneIds.has(c.id));
+  const saved = savedIds.has(book.id);
+  const rows = book.chapters.map((chapter, i) => {
+    const isDone = doneIds.has(chapter.id);
+    return "<li>" +
+      '<span class="num">' + pad(i + 1) + "</span>" +
+      '<button type="button" class="ch" data-action="open-chapter" data-book="' + book.id + '" data-index="' + i + '">' +
+        '<span class="t' + (isDone ? " done" : "") + '">' + esc(chapter.title) + "</span>" +
+        '<span class="m">' + chapter.minutes + " min čitanja</span></button>" +
+      '<button type="button" class="check-btn' + (isDone ? " done" : "") + '" data-action="toggle-done" data-chapter="' + chapter.id + '" aria-pressed="' + isDone + '"' +
+        ' aria-label="' + (isDone ? "Poništi dovršenost poglavlja " + esc(chapter.title) : "Označi poglavlje " + esc(chapter.title) + " kao dovršeno") + '">' + ICONS.check + "</button>" +
+    "</li>";
+  }).join("");
+  return '<button type="button" class="back" data-action="nav" data-view="library">' + ICONS.arrowL + " Natrag u biblioteku</button>" +
+    '<div class="book-head"><div class="cover-col">' + coverHtml(book) + "</div><div>" +
+      '<p class="kicker">SVEZAK ' + pad(book.volume) + " · " + esc(book.category.toUpperCase()) + "</p>" +
+      "<h1>AI za <em class=\"accent-em\">" + esc(book.audience) + "</em></h1>" +
+      '<p class="desc">' + esc(book.description) + "</p>" +
+      '<p class="meta-row"><span>' + ICONS.book + " " + book.chapters.length + ' poglavlja</span>' +
+      "<span>" + ICONS.clock + " ukupno oko " + totalMinutes + " min čitanja</span></p>" +
+      '<div class="progress-box"><div class="lbl"><span style="font-weight:500">Tvoj napredak</span>' +
+        '<span class="dim">' + done + " od " + book.chapters.length + " poglavlja · " + pct + " %</span></div>" +
+        '<div class="bar" role="progressbar" aria-valuenow="' + done + '" aria-valuemin="0" aria-valuemax="' + book.chapters.length + '" aria-label="Napredak knjige ' + esc(book.title) + '"><i style="width:' + pct + '%"></i></div>' +
+        (done === book.chapters.length ? '<p class="done-note">' + ICONS.stamp + " Knjiga dovršena — pečat je u tvojoj putovnici.</p>" : "") +
+      "</div>" +
+      '<div class="btn-row">' +
+        '<button type="button" class="btn primary" data-action="open-chapter" data-book="' + book.id + '" data-index="' + (nextIndex === -1 ? 0 : nextIndex) + '">' +
+          (done === 0 ? "Počni čitati" : nextIndex === -1 ? "Čitaj ponovno" : "Nastavi čitati") + " " + ICONS.arrowR + "</button>" +
+        '<button type="button" class="btn ghost" data-action="toggle-saved" data-book="' + book.id + '" aria-pressed="' + saved + '">' +
+          ICONS.bookmark(saved) + " " + (saved ? "Spremljeno" : "Spremi knjigu") + "</button>" +
+      "</div>" +
+    "</div></div>" +
+    '<section class="toc-list" aria-label="Sadržaj knjige"><h2>Sadržaj</h2><ol>' + rows + "</ol></section>";
+}
+
+function tocInnerHtml(book, index) {
+  const done = doneInBook(book);
+  const items = book.chapters.map((c, i) =>
+    '<li><button type="button" data-action="open-chapter" data-book="' + book.id + '" data-index="' + i + '"' +
+      (i === index ? ' class="current" aria-current="page"' : "") + ">" +
+      '<span class="n">' + pad(i + 1) + '</span><span class="t">' + esc(c.title) + "</span>" +
+      (doneIds.has(c.id) ? ICONS.checkSm : "") + "</button></li>").join("");
+  return '<div class="toc-inner"><p class="vol">SVEZAK ' + pad(book.volume) + "</p>" +
+    '<p class="bt">' + esc(book.title) + "</p>" +
+    '<div class="prog"><div class="lbl"><span>Napredak</span><span>' + done + " / " + book.chapters.length + "</span></div>" +
+    '<div class="bar" role="progressbar" aria-valuenow="' + done + '" aria-valuemin="0" aria-valuemax="' + book.chapters.length + '" aria-label="Napredak knjige ' + esc(book.title) + '"><i style="width:' + (done / book.chapters.length) * 100 + '%"></i></div></div>' +
+    "<ol>" + items + "</ol></div>";
+}
+
+function chapterHtml(book, index) {
+  const chapter = book.chapters[index] || book.chapters[0];
+  const content = chapterContent(book, chapter, index);
+  const isDone = doneIds.has(chapter.id);
+  const done = doneInBook(book);
+  const steps = content.checklist.map((step, i) => {
+    const isChecked = checkedSteps.has(i);
+    return '<li><label><input type="checkbox" data-step="' + i + '"' + (isChecked ? " checked" : "") +
+      ' aria-label="Korak ' + (i + 1) + ": " + esc(step) + '">' +
+      '<span' + (isChecked ? ' class="checked"' : "") + ">" + esc(step) + "</span></label></li>";
+  }).join("");
+  const prev = index > 0
+    ? '<button type="button" data-action="open-chapter" data-book="' + book.id + '" data-index="' + (index - 1) + '">' + ICONS.arrowL +
+      '<span style="min-width:0"><span class="dir">Prethodno</span><span class="ttl">' + esc(book.chapters[index - 1].title) + "</span></span></button>"
+    : "<span></span>";
+  const next = index < book.chapters.length - 1
+    ? '<button type="button" class="next" data-action="open-chapter" data-book="' + book.id + '" data-index="' + (index + 1) + '">' +
+      '<span style="min-width:0"><span class="dir">Sljedeće</span><span class="ttl">' + esc(book.chapters[index + 1].title) + "</span></span>" + ICONS.arrowR + "</button>"
+    : '<button type="button" class="finish" data-action="open-book" data-book="' + book.id + '">' + ICONS.stamp + " Natrag na knjigu</button>";
+  return '<button type="button" class="back" data-action="open-book" data-book="' + book.id + '">' + ICONS.arrowL + " " + esc(book.title) + "</button>" +
+    '<div class="chapter-layout">' +
+      '<aside class="toc"><div class="box">' + tocInnerHtml(book, index) + "</div></aside>" +
+      '<article class="chapter">' +
+        '<details class="toc-mobile"><summary>Sadržaj knjige · ' + done + " od " + book.chapters.length + " dovršeno</summary>" + tocInnerHtml(book, index) + "</details>" +
+        '<div class="chapter-head"><div>' +
+          '<p class="kicker">POGLAVLJE ' + (index + 1) + " OD " + book.chapters.length + " · " + esc(book.category.toUpperCase()) + "</p>" +
+          "<h1>" + esc(chapter.title) + "</h1>" +
+          '<p class="mins">' + ICONS.clock + " " + chapter.minutes + " min čitanja</p>" +
+        "</div>" +
+        '<div class="font-ctl" role="group" aria-label="Veličina fonta">' +
+          '<button type="button" data-action="font-down" aria-label="Smanji font"' + (fontScale <= 0.9 ? " disabled" : "") + ">" + ICONS.minus + "</button>" +
+          '<span class="a" aria-hidden="true">A</span>' +
+          '<button type="button" data-action="font-up" aria-label="Povećaj font"' + (fontScale >= 1.3 ? " disabled" : "") + ">" + ICONS.plus + "</button>" +
+        "</div></div>" +
+        '<div class="chapter-body" style="font-size:' + fontScale + 'rem">' +
+          content.intro.map((p) => "<p>" + esc(p) + "</p>").join("") + "</div>" +
+        '<div class="tip">' + ICONS.bulb + "<p><strong>Savjet.</strong> " + esc(content.tip) + "</p></div>" +
+        '<section class="prompt-sec" aria-label="Gotov prompt"><div class="row">' +
+          "<h2>Gotov prompt — kopiraj i prilagodi</h2>" +
+          '<button type="button" class="copy-btn" data-action="copy-prompt">' + (copied ? ICONS.checkSm : ICONS.copy) + " " + (copied ? "Kopirano" : "Kopiraj") + "</button></div>" +
+          '<pre class="prompt" id="prompt-text">' + esc(content.prompt) + "</pre>" +
+          (copied ? '<p class="copied" role="status">Prompt je kopiran — zalijepi ga u svoj AI alat i zamijeni oznake u zagradama.</p>' : "") +
+        "</section>" +
+        '<section class="steps-sec" aria-label="Koraci"><h2>Koraci</h2><ul>' + steps + "</ul></section>" +
+        '<button type="button" class="done-btn' + (isDone ? " is-done" : "") + '" data-action="toggle-done" data-chapter="' + chapter.id + '" aria-pressed="' + isDone + '">' +
+          ICONS.check + " " + (isDone ? "Dovršeno — poništi oznaku" : "Označi poglavlje kao dovršeno") + "</button>" +
+        '<nav class="ch-nav" aria-label="Navigacija poglavlja">' + prev + next + "</nav>" +
+      "</article></div>";
+}
+
+function parseRoute() {
+  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  if (parts[0] === "saved") return { type: "saved" };
+  if (parts[0] === "passport") return { type: "passport" };
+  if (parts[0] === "knjiga" && parts[1]) {
+    const book = bookById(parts[1]);
+    if (parts[2]) {
+      const index = Math.min(Math.max(parseInt(parts[2], 10) - 1 || 0, 0), book.chapters.length - 1);
+      return { type: "chapter", book, index };
+    }
+    return { type: "book", book };
+  }
+  return { type: "library" };
+}
+
+let currentRoute = { type: "library" };
+function render(scrollTop) {
+  const route = parseRoute();
+  const changedChapter = route.type === "chapter" &&
+    (currentRoute.type !== "chapter" || currentRoute.book.id !== route.book.id || currentRoute.index !== route.index);
+  if (changedChapter) { checkedSteps = new Set(); copied = false; }
+  currentRoute = route;
+  const app = document.getElementById("app");
+  if (route.type === "saved") { app.innerHTML = savedHtml(); document.title = "Spremljene knjige — AI priručnici"; }
+  else if (route.type === "passport") { app.innerHTML = passportHtml(); document.title = "Moja putovnica — AI priručnici"; }
+  else if (route.type === "book") { app.innerHTML = bookHtml(route.book); document.title = route.book.title + " — AI priručnici"; }
+  else if (route.type === "chapter") {
+    app.innerHTML = chapterHtml(route.book, route.index);
+    document.title = route.book.chapters[route.index].title + " — " + route.book.title;
+  } else { app.innerHTML = libraryHtml(); document.title = "AI priručnici"; }
+  document.getElementById("nav-library").classList.toggle("active", route.type === "library");
+  document.getElementById("nav-saved").classList.toggle("active", route.type === "saved");
+  persist();
+  if (scrollTop !== false) window.scrollTo({ top: 0 });
+}
+
+function go(hash) {
+  if (location.hash === hash) render();
+  else location.hash = hash;
+}
+
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-action]");
+  if (!el) return;
+  const action = el.dataset.action;
+  if (action === "nav") go(el.dataset.view === "library" ? "#/" : "#/" + el.dataset.view);
+  else if (action === "open-book") go("#/knjiga/" + el.dataset.book);
+  else if (action === "open-chapter") go("#/knjiga/" + el.dataset.book + "/" + (parseInt(el.dataset.index, 10) + 1));
+  else if (action === "toggle-saved") {
+    const id = el.dataset.book;
+    if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+    persist(); render(false);
+  } else if (action === "toggle-done") {
+    const id = el.dataset.chapter;
+    if (doneIds.has(id)) doneIds.delete(id); else doneIds.add(id);
+    persist(); render(false);
+  } else if (action === "category") {
+    category = el.dataset.cat;
+    render(false);
+  } else if (action === "reset-filter") {
+    query = ""; category = "Sve";
+    render(false);
+  } else if (action === "font-down") {
+    fontScale = Math.max(0.9, Math.round((fontScale - 0.1) * 100) / 100);
+    render(false);
+  } else if (action === "font-up") {
+    fontScale = Math.min(1.3, Math.round((fontScale + 0.1) * 100) / 100);
+    render(false);
+  } else if (action === "copy-prompt") {
+    const text = document.getElementById("prompt-text").textContent;
+    const done = () => { copied = true; render(false); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else fallbackCopy(text, done);
+  }
+});
+
+function fallbackCopy(text, done) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); done(); } catch (err) { /* korisnik može ručno označiti tekst */ }
+  document.body.removeChild(ta);
+}
+
+document.addEventListener("input", (e) => {
+  if (e.target.id === "search") {
+    query = e.target.value;
+    document.getElementById("results").innerHTML = libraryResultsHtml();
+  }
+});
+
+document.addEventListener("change", (e) => {
+  if (e.target.matches("[data-step]")) {
+    const i = parseInt(e.target.dataset.step, 10);
+    if (e.target.checked) checkedSteps.add(i); else checkedSteps.delete(i);
+    render(false);
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  const tag = e.target && e.target.tagName;
+  if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
+    e.preventDefault();
+    go("#/");
+    requestAnimationFrame(() => {
+      const input = document.getElementById("search");
+      if (input) input.focus();
+    });
+  }
+});
+
+window.addEventListener("hashchange", () => render());
+render();
+</script>
+</body>
+</html>
