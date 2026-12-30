@@ -12,7 +12,7 @@ Biblioteka sadrži 30 knjiga raspoređenih u 6 tematskih kategorija, a svaka knj
 ✅ Popis koraka za samostalnu primjenu
 🚀 Istraži biblioteku
 
-### 👉[Otvori AI priručnike:](https://vjeraba.github.io/ai-prirucnici/)
+### 👉 [Otvori AI priručnike](https://vjeraba.github.io/ai-prirucnici/)
 
 ### 📂 Šest kategorija
 🎓 Obrazovanje
