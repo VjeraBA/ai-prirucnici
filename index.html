@@ -232,6 +232,41 @@ pre.prompt{margin:.75rem 0 0;overflow-x:auto;white-space:pre-wrap;border-radius:
 .ch-nav .dir{font-size:.75rem;color:var(--dim);display:block}
 .ch-nav button.finish .dir{color:inherit}
 .ch-nav .ttl{font-size:.875rem;font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:11rem}
+.accordion{margin-top:2.5rem;border-top:1px solid var(--border)}
+.acc-item{border-bottom:1px solid var(--border);scroll-margin-top:5.5rem}
+.acc-head{display:flex;width:100%;align-items:center;gap:1rem;padding:1.125rem .25rem;text-align:left}
+.acc-head:hover .acc-title{color:var(--accent)}
+.acc-num{font-family:var(--mono);font-size:.8125rem;color:var(--gold);flex-shrink:0;width:1.75rem}
+.acc-title{font-family:var(--serif);font-size:1.25rem;font-weight:600;line-height:1.3;flex:1;min-width:0}
+.acc-title.done{color:var(--dim)}
+.acc-mins{font-size:.8125rem;color:var(--dim);flex-shrink:0}
+.acc-check{color:var(--accent);display:flex;flex-shrink:0}
+.acc-chev{display:flex;color:var(--dim);flex-shrink:0;transition:transform .2s}
+.acc-item.open .acc-chev{transform:rotate(180deg)}
+.acc-panel{padding:.25rem .25rem 2.25rem 2.75rem;max-width:44rem}
+@media (max-width:639px){.acc-panel{padding-left:.25rem}.acc-mins{display:none}}
+.acc-intro{color:var(--dim);line-height:1.7;margin:0}
+.fields{display:grid;gap:1rem;margin-top:1.5rem}
+@media (min-width:640px){.fields{grid-template-columns:1fr 1fr}.fields .wide{grid-column:1/-1}}
+.field label{display:block;font-weight:600;font-size:.9375rem;margin-bottom:.375rem}
+.field label .opt{font-weight:400;color:var(--dim)}
+.field input,.field textarea,.prompt-edit{width:100%;border:1px solid var(--border);border-radius:.625rem;background:var(--surface);padding:.75rem .875rem;font:inherit;color:var(--text);line-height:1.55}
+.field textarea{resize:vertical;min-height:3.25rem}
+.field input:focus,.field textarea:focus,.prompt-edit:focus{border-color:var(--accent);outline:3px solid rgba(20,69,58,.18);outline-offset:1px}
+.prompt-lbl{font-family:var(--serif);font-size:1.125rem;font-weight:600;margin:1.75rem 0 .5rem}
+.prompt-edit{background:#1d2b26;color:#e8f3ec;border-color:#1d2b26;font-family:var(--mono);font-size:13px;line-height:1.65;resize:vertical;min-height:11rem}
+.prompt-note{font-size:.8125rem;color:var(--dim);line-height:1.6;margin:.5rem 0 0}
+.tool-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .875rem;margin-top:1.25rem;font-size:.9375rem}
+.tool-row .lbl{color:var(--dim)}
+.tool-row a{font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+.tool-cards{display:grid;gap:1rem;margin-top:2rem}
+@media (min-width:640px){.tool-cards{grid-template-columns:1fr 1fr}}
+.tool-card{border:1px solid var(--border);border-radius:.75rem;background:var(--surface);padding:1.25rem;box-shadow:0 1px 2px rgba(30,25,10,.06)}
+.tool-card h2{font-family:var(--serif);font-size:1.375rem;font-weight:600;margin:0}
+.tool-card p{color:var(--dim);line-height:1.65;margin:.625rem 0 0;font-size:.9375rem}
+.tool-card p strong{color:var(--text)}
+.tool-card a.open{display:inline-flex;margin-top:1rem;font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+.share-btn{text-decoration:none}
 footer.site{border-top:1px solid var(--border)}
 footer.site .inner{max-width:48rem;margin:0 auto;padding:1.25rem 1rem;text-align:center}
 footer.site .note{font-size:.8125rem;line-height:1.6;color:var(--dim);margin:0}
@@ -256,7 +291,7 @@ footer.site .note a{font-weight:600;color:var(--accent);text-decoration:underlin
 <main id="app" class="wrap"></main>
 <footer class="site">
   <div class="inner">
-    <p class="note">© 2027. <a href="https://github.com/VjeraBA" target="_blank" rel="noreferrer">Vjera Barbir Alavanja</a> · Verzija 1.2, siječanj 2027. · <a href="#/o-zbirci">O zbirci i pravima</a></p>
+    <p class="note">© 2027. <a href="https://github.com/VjeraBA" target="_blank" rel="noreferrer">Vjera Barbir Alavanja</a> · Verzija 2.0, siječanj 2027. · <a href="#/o-zbirci">O zbirci i pravima</a></p>
   </div>
 </footer>
 <script>
@@ -300,45 +335,71 @@ function chapterContent(book, chapter, index) {
   const task = chapter.title.charAt(0).toLowerCase() + chapter.title.slice(1);
   const format = FORMATS[index % FORMATS.length];
   const tip = TIPS[(book.volume + index) % TIPS.length];
-  const note = CATEGORY_NOTES[book.category] || "";
-  const intro = [
-    "Ovo poglavlje pomaže ti da uz AI " + task + ", brže i kvalitetnije nego da krećeš od praznog lista. Ne treba ti nikakav poseban alat: dovoljan je bilo koji AI asistent, a gotov prompt u nastavku samo kopiraj i prilagodi svojim podacima.",
-    "Ključ je u kontekstu koji daješ. Umjesto općenitog pitanja, AI-u reci tko si, za koga je rezultat, što već imaš i kako želiš da izgleda gotov proizvod. Što je kontekst konkretniji, to će manje morati nagađati, a ti ćeš manje morati prepravljati.",
-    note
-  ];
-  const prompt = [
-    "Pomozi mi da " + task + ".",
-    "",
-    "Moj kontekst: [upiši ukratko svoju situaciju: tko si, za koga je ovo i što već imaš pripremljeno]",
-    "Cilj: [upiši što želiš postići i do kada]",
-    "",
-    "Prije nego što odgovoriš, postavi mi do tri kratka pitanja ako ti nešto nedostaje.",
-    "Zatim mi daj " + format + ".",
-    "Piši na hrvatskom, konkretno i bez floskula. Gdje trebaš moje podatke, ostavi oznaku u uglatim zagradama.",
-    "Na kraju mi predloži jedan sljedeći korak koji mogu napraviti danas."
-  ].join("\n");
   const checklist = [
-    "Pripremi kontekst: zapiši u dvije-tri rečenice svoju situaciju i cilj prije nego što otvoriš AI alat.",
-    "Kopiraj prompt iz ovog poglavlja i zamijeni oznake u zagradama svojim podacima.",
+    "Upiši svoju situaciju i željeni rezultat u polja iznad prompta.",
+    "Kopiraj gotov prompt i zalijepi ga u odabrani AI alat.",
     "Pročitaj odgovor kritički: provjeri činjenice i izbaci sve što ne zvuči kao ti.",
     "Zatraži jednu doradu („kraće“, „konkretnije“, „drugim tonom“) i tek onda upotrijebi rezultat."
   ];
-  return { intro, tip, prompt, checklist };
+  return { task, format, tip, checklist };
 }
+
+function buildPrompt(book, chapter, index, fields) {
+  const content = chapterContent(book, chapter, index);
+  const lines = ["Pomozi mi da " + content.task + ".", ""];
+  if (fields.situation.trim()) lines.push("Moja situacija: " + fields.situation.trim());
+  if (fields.goal.trim()) lines.push("Željeni rezultat: " + fields.goal.trim());
+  if (fields.limits.trim()) lines.push("Ograničenja: " + fields.limits.trim());
+  if (fields.situation.trim() || fields.goal.trim() || fields.limits.trim()) lines.push("");
+  lines.push("Prije nego što odgovoriš, postavi mi do tri kratka pitanja ako ti nešto nedostaje.");
+  lines.push("Zatim mi daj " + content.format + ".");
+  lines.push("Piši na hrvatskom, konkretno i bez floskula.");
+  lines.push("Na kraju mi predloži jedan sljedeći korak koji mogu napraviti danas.");
+  return lines.join("\n");
+}
+
+const FIELD_EXAMPLES = {
+  "učenike": ["Primjerice: 7. razred, biologija, učim za test u petak", "Primjerice: razumjeti gradivo i provjeriti se pitanjima"],
+  "nastavnike": ["Primjerice: 5. razred, matematika, razlomci, sat od 45 minuta", "Primjerice: uvodna aktivnost i zadaci za tri razine"],
+  "istraživače": ["Primjerice: pišem rad o digitalnoj pismenosti, imam 12 izvora", "Primjerice: pregled literature i istraživačka pitanja"],
+  "roditelje": ["Primjerice: dijete ima 10 godina i teško se odvaja od mobitela", "Primjerice: dogovor o ekranima bez svađe"],
+  "starije osobe": ["Primjerice: prvi put koristim pametni telefon", "Primjerice: jednostavne upute korak po korak, velikim slovima"]
+};
+const FIELD_EXAMPLE_FALLBACK = ["Ukratko opiši svoju situaciju, za koga je ovo i što već imaš pripremljeno", "Što želiš dobiti i do kada"];
+
+const TOOLS = [
+  { name: "ChatGPT", url: "https://chatgpt.com/", best: "najlakši početak, pisanje, učenje, ideje i svakodnevni zadaci", free: "svakodnevni razgovori su besplatni, a datoteke, slike i napredne mogućnosti imaju ograničenja", watch: "provjeri činjenice, imena i brojke izvan razgovora" },
+  { name: "Google Gemini", url: "https://gemini.google.com/app", best: "korisnike Google računa, istraživanje, dokumente i slike", free: "besplatna verzija radi uz Google račun i ima ograničenja uporabe", watch: "povezivanje s Gmailom i Driveom uključi samo ako ti stvarno treba" },
+  { name: "Claude", url: "https://claude.ai/new", best: "duge tekstove, pažljivo uređivanje i mirno, jasno pisanje", free: "besplatna verzija ima ograničenu uporabu u razdobljima", watch: "kad dosegneš ograničenje, pričekaj obnovu ili nastavi u drugom alatu" },
+  { name: "Microsoft Copilot", url: "https://copilot.microsoft.com/", best: "korisnike Windowsa i Edgea, odgovore s weba i sažetke stranica", free: "besplatna verzija radi na webu i u aplikacijama, a prijava dodaje povijest razgovora i izradu slika", watch: "Copilot unutar Worda i Excela nije dio besplatne verzije" },
+  { name: "Perplexity", url: "https://www.perplexity.ai/", best: "pitanja na koja želiš odgovor s izvorima i brzu provjeru tvrdnji", free: "osnovna pretraživanja su besplatna, a dublja pretraživanja imaju ograničenja", watch: "otvori izvore i provjeri ih, nemoj vjerovati samo sažetku" }
+];
 
 // Stanje: spremljene knjige i dovršena poglavlja čuvaju se u pregledniku.
 const LS_SAVED = "ai-prirucnici-saved";
 const LS_DONE = "ai-prirucnici-done";
+const LS_STEPS = "ai-prirucnici-steps";
+const LS_FIELDS = "ai-prirucnici-fields";
+const LS_DRAFTS = "ai-prirucnici-prompt-drafts";
 function loadSet(key) {
   try { return new Set(JSON.parse(localStorage.getItem(key) || "[]")); }
   catch (e) { return new Set(); }
 }
 const savedIds = loadSet(LS_SAVED);
 const doneIds = loadSet(LS_DONE);
+function loadObject(key) {
+  try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; }
+  catch (e) { return {}; }
+}
+const fieldData = loadObject(LS_FIELDS);
+const promptDrafts = loadObject(LS_DRAFTS);
 function persist() {
   try {
     localStorage.setItem(LS_SAVED, JSON.stringify([...savedIds]));
     localStorage.setItem(LS_DONE, JSON.stringify([...doneIds]));
+    localStorage.setItem(LS_STEPS, JSON.stringify([...checkedSteps]));
+    localStorage.setItem(LS_FIELDS, JSON.stringify(fieldData));
+    localStorage.setItem(LS_DRAFTS, JSON.stringify(promptDrafts));
   } catch (e) { /* privatni način rada i sl. Stranica i dalje radi. */ }
   document.getElementById("saved-count").textContent = String(savedIds.size);
 }
@@ -346,9 +407,9 @@ function persist() {
 const TOTAL_CHAPTERS = BOOKS.reduce((n, b) => n + b.chapters.length, 0);
 let query = "";
 let category = "Sve";
-let fontScale = 1;
-let checkedSteps = new Set();
-let copied = false;
+let checkedSteps = loadSet(LS_STEPS);
+let copiedId = null;
+let openIndex = -1;
 let shareCopied = false;
 
 function esc(s) {
@@ -368,6 +429,7 @@ const ICONS = {
   book: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
   stamp: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M19 22v-4a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v4"/><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg>',
   search: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  chevronDown: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
   chevron: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
   bulb: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>',
   copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
@@ -463,7 +525,8 @@ function libraryHtml() {
       '<h1>Trideset knjiga. <em>Tri stotine</em> praktičnih vodiča.</h1>' +
       '<p class="sub">AI priručnici na hrvatskom za učenike, nastavnike, poduzetnike i sve znatiželjne. Svako poglavlje ima gotov prompt koji kopiraš i odmah koristiš.</p>' +
       '<div class="share-row"><button type="button" class="share-btn" data-action="share-collection">' + ICONS.share + " Podijeli zbirku</button>" +
-      (shareCopied ? '<span class="share-msg" role="status">Poveznica je kopirana. Zalijepi je gdje želiš.</span>' : "") + "</div>" +
+      (shareCopied ? '<span class="share-msg" role="status">Poveznica je kopirana. Zalijepi je gdje želiš.</span>' : "") +
+      '<a class="share-btn" href="#/alati">Koji AI alat odabrati?</a></div>' +
       '<div class="searchbox">' + ICONS.search +
         '<input id="search" type="search" value="' + esc(query) + '" aria-label="Pretraži knjige i poglavlja" placeholder="Pretraži knjige i poglavlja… npr. životopis, kviz, putovanje">' +
         "<kbd>/</kbd></div>" +
@@ -484,7 +547,7 @@ function aboutHtml() {
     "<h2>Privatnost</h2>" +
     "<p>Stranica radi bez prijave i bez praćenja. Spremljene knjige i napredak čuvaju se samo u tvom pregledniku i ne šalju se nikamo.</p>" +
     "<h2>Izdanje i verzija</h2>" +
-    "<p>Zbirka AI priručnika, izdanje 2027. Ukupno 30 knjiga u 6 kategorija i 300 praktičnih vodiča. Verzija stranice 1.2, siječanj 2027.</p>" +
+    "<p>Zbirka AI priručnika, izdanje 2027. Ukupno 30 knjiga u 6 kategorija i 300 praktičnih vodiča. Verzija stranice 2.0, siječanj 2027. Novo u ovoj verziji: poglavlja se otvaraju kao kartice unutar knjige, kontekst upisuješ u polja prije kopiranja prompta, a tu je i vodič za odabir AI alata.</p>" +
     '<div class="share-row" style="justify-content:flex-start;margin-top:2.5rem"><button type="button" class="share-btn" data-action="share-collection">' + ICONS.share + " Podijeli zbirku</button>" +
     (shareCopied ? '<span class="share-msg" role="status">Poveznica je kopirana. Zalijepi je gdje želiš.</span>' : "") + "</div>" +
     "</div>";
@@ -530,22 +593,72 @@ function passportHtml() {
     '<section class="stamps" aria-label="Pečati po knjigama">' + stamps + "</section></div>";
 }
 
+function chapterPanelHtml(book, index) {
+  const chapter = book.chapters[index];
+  const content = chapterContent(book, chapter, index);
+  const isDone = doneIds.has(chapter.id);
+  const fields = Object.assign({ situation: "", goal: "", limits: "" }, fieldData[chapter.id] || {});
+  const prompt = promptDrafts[chapter.id] !== undefined ? promptDrafts[chapter.id] : buildPrompt(book, chapter, index, fields);
+  const examples = FIELD_EXAMPLES[book.audience] || FIELD_EXAMPLE_FALLBACK;
+  const steps = content.checklist.map((step, i) => {
+    const key = chapter.id + ":" + i;
+    const isChecked = checkedSteps.has(key);
+    return '<li><label><input type="checkbox" data-step="' + i + '" data-chapter="' + chapter.id + '"' + (isChecked ? " checked" : "") +
+      ' aria-label="Korak ' + (i + 1) + ": " + esc(step) + '">' +
+      '<span' + (isChecked ? ' class="checked"' : "") + ">" + esc(step) + "</span></label></li>";
+  }).join("");
+  const toolLinks = TOOLS.map((t) =>
+    '<a href="' + t.url + '" target="_blank" rel="noreferrer">' + t.name + "</a>").join("");
+  const isLast = index === book.chapters.length - 1;
+  return '<div class="acc-panel">' +
+    '<p class="acc-intro">Ovo poglavlje pomaže ti da uz AI ' + esc(content.task) + ". Upiši svoju situaciju i željeni rezultat, kopiraj gotov prompt u odabrani alat, pa prođi korake.</p>" +
+    '<div class="fields">' +
+      '<div class="field wide"><label for="f-situation-' + chapter.id + '">Tvoja situacija</label>' +
+      '<textarea id="f-situation-' + chapter.id + '" class="field-input" data-field="situation" data-chapter="' + chapter.id + '" data-book="' + book.id + '" data-index="' + index + '" placeholder="' + esc(examples[0]) + '">' + esc(fields.situation) + "</textarea></div>" +
+      '<div class="field"><label for="f-goal-' + chapter.id + '">Željeni rezultat</label>' +
+      '<textarea id="f-goal-' + chapter.id + '" class="field-input" data-field="goal" data-chapter="' + chapter.id + '" data-book="' + book.id + '" data-index="' + index + '" placeholder="' + esc(examples[1]) + '">' + esc(fields.goal) + "</textarea></div>" +
+      '<div class="field"><label for="f-limits-' + chapter.id + '">Ograničenja <span class="opt">(neobavezno)</span></label>' +
+      '<textarea id="f-limits-' + chapter.id + '" class="field-input" data-field="limits" data-chapter="' + chapter.id + '" data-book="' + book.id + '" data-index="' + index + '" placeholder="Primjerice: 30 minuta, kratko i jednostavno, prijateljski ton">' + esc(fields.limits) + "</textarea></div>" +
+    "</div>" +
+    '<h3 class="prompt-lbl">Gotov prompt</h3>' +
+    '<textarea class="prompt-edit" id="prompt-' + chapter.id + '" data-chapter="' + chapter.id + '" aria-label="Gotov prompt, možeš ga doraditi">' + esc(prompt) + "</textarea>" +
+    '<p class="prompt-note">Prompt se slaže dok pišeš u polja. Mijenjanje polja zamjenjuje ručne dorade prompta. Podaci ostaju samo u tvom pregledniku. Ukloni osobne podatke prije lijepljenja u drugi alat.</p>' +
+    '<div class="btn-row">' +
+      '<button type="button" class="btn primary" data-action="copy-prompt" data-chapter="' + chapter.id + '">' + ICONS.copy + " " + (copiedId === chapter.id ? "Kopirano" : "Kopiraj gotov prompt") + "</button>" +
+      '<button type="button" class="btn ghost" data-action="toggle-done" data-chapter="' + chapter.id + '" aria-pressed="' + isDone + '">' + ICONS.check + " " + (isDone ? "Dovršeno" : "Označi kao dovršeno") + "</button>" +
+    "</div>" +
+    (copiedId === chapter.id ? '<p class="copied" role="status">Prompt je kopiran. Otvori alat i zalijepi ga u novi razgovor.</p>' : "") +
+    '<div class="tool-row"><span class="lbl">Otvori alat i zalijepi prompt:</span>' + toolLinks +
+    '<a href="#/alati">Koji alat odabrati?</a></div>' +
+    '<section class="steps-sec" aria-label="Koraci"><h2>Koraci</h2><ul>' + steps + "</ul></section>" +
+    '<div class="tip">' + ICONS.bulb + "<p><strong>Savjet.</strong> " + esc(content.tip) + "</p></div>" +
+    '<div class="btn-row">' +
+      (isLast
+        ? '<button type="button" class="btn primary" data-action="nav" data-view="passport">' + ICONS.stamp + " Pogledaj putovnicu</button>"
+        : '<button type="button" class="btn primary" data-action="next-chapter" data-book="' + book.id + '" data-index="' + (index + 1) + '">Sljedeće poglavlje ' + ICONS.arrowR + "</button>") +
+    "</div>" +
+    "</div>";
+}
+
 function bookHtml(book) {
   const done = doneInBook(book);
   const pct = Math.round((done / book.chapters.length) * 100);
   const totalMinutes = book.chapters.reduce((n, c) => n + c.minutes, 0);
   const nextIndex = book.chapters.findIndex((c) => !doneIds.has(c.id));
   const saved = savedIds.has(book.id);
-  const rows = book.chapters.map((chapter, i) => {
+  const items = book.chapters.map((chapter, i) => {
     const isDone = doneIds.has(chapter.id);
-    return "<li>" +
-      '<span class="num">' + pad(i + 1) + "</span>" +
-      '<button type="button" class="ch" data-action="open-chapter" data-book="' + book.id + '" data-index="' + i + '">' +
-        '<span class="t' + (isDone ? " done" : "") + '">' + esc(chapter.title) + "</span>" +
-        '<span class="m">' + chapter.minutes + " min čitanja</span></button>" +
-      '<button type="button" class="check-btn' + (isDone ? " done" : "") + '" data-action="toggle-done" data-chapter="' + chapter.id + '" aria-pressed="' + isDone + '"' +
-        ' aria-label="' + (isDone ? "Poništi dovršenost poglavlja " + esc(chapter.title) : "Označi poglavlje " + esc(chapter.title) + " kao dovršeno") + '">' + ICONS.check + "</button>" +
-    "</li>";
+    const isOpen = openIndex === i;
+    return '<div class="acc-item' + (isOpen ? " open" : "") + '" id="chapter-' + i + '">' +
+      '<button type="button" class="acc-head" data-action="toggle-chapter" data-book="' + book.id + '" data-index="' + i + '" aria-expanded="' + isOpen + '">' +
+        '<span class="acc-num">' + pad(i + 1) + "</span>" +
+        '<span class="acc-title' + (isDone ? " done" : "") + '">' + esc(chapter.title) + "</span>" +
+        (isDone ? '<span class="acc-check">' + ICONS.check + "</span>" : "") +
+        '<span class="acc-mins">' + chapter.minutes + " min</span>" +
+        '<span class="acc-chev">' + ICONS.chevronDown + "</span>" +
+      "</button>" +
+      (isOpen ? chapterPanelHtml(book, i) : "") +
+      "</div>";
   }).join("");
   return '<button type="button" class="back" data-action="nav" data-view="library">' + ICONS.arrowL + " Natrag u biblioteku</button>" +
     '<div class="book-head"><div class="cover-col">' + coverHtml(book) + "</div><div>" +
@@ -566,85 +679,38 @@ function bookHtml(book) {
           ICONS.bookmark(saved) + " " + (saved ? "Spremljeno" : "Spremi knjigu") + "</button>" +
       "</div>" +
     "</div></div>" +
-    '<section class="toc-list" aria-label="Sadržaj knjige"><h2>Sadržaj</h2><ol>' + rows + "</ol></section>";
+    '<section class="accordion" aria-label="Poglavlja knjige">' + items + "</section>";
 }
 
-function tocInnerHtml(book, index) {
-  const done = doneInBook(book);
-  const items = book.chapters.map((c, i) =>
-    '<li><button type="button" data-action="open-chapter" data-book="' + book.id + '" data-index="' + i + '"' +
-      (i === index ? ' class="current" aria-current="page"' : "") + ">" +
-      '<span class="n">' + pad(i + 1) + '</span><span class="t">' + esc(c.title) + "</span>" +
-      (doneIds.has(c.id) ? ICONS.checkSm : "") + "</button></li>").join("");
-  return '<div class="toc-inner"><p class="vol">SVEZAK ' + pad(book.volume) + "</p>" +
-    '<p class="bt">' + esc(book.title) + "</p>" +
-    '<div class="prog"><div class="lbl"><span>Napredak</span><span>' + done + " / " + book.chapters.length + "</span></div>" +
-    '<div class="bar" role="progressbar" aria-valuenow="' + done + '" aria-valuemin="0" aria-valuemax="' + book.chapters.length + '" aria-label="Napredak knjige ' + esc(book.title) + '"><i style="width:' + (done / book.chapters.length) * 100 + '%"></i></div></div>' +
-    "<ol>" + items + "</ol></div>";
-}
-
-function chapterHtml(book, index) {
-  const chapter = book.chapters[index] || book.chapters[0];
-  const content = chapterContent(book, chapter, index);
-  const isDone = doneIds.has(chapter.id);
-  const done = doneInBook(book);
-  const steps = content.checklist.map((step, i) => {
-    const isChecked = checkedSteps.has(i);
-    return '<li><label><input type="checkbox" data-step="' + i + '"' + (isChecked ? " checked" : "") +
-      ' aria-label="Korak ' + (i + 1) + ": " + esc(step) + '">' +
-      '<span' + (isChecked ? ' class="checked"' : "") + ">" + esc(step) + "</span></label></li>";
-  }).join("");
-  const prev = index > 0
-    ? '<button type="button" data-action="open-chapter" data-book="' + book.id + '" data-index="' + (index - 1) + '">' + ICONS.arrowL +
-      '<span style="min-width:0"><span class="dir">Prethodno</span><span class="ttl">' + esc(book.chapters[index - 1].title) + "</span></span></button>"
-    : "<span></span>";
-  const next = index < book.chapters.length - 1
-    ? '<button type="button" class="next" data-action="open-chapter" data-book="' + book.id + '" data-index="' + (index + 1) + '">' +
-      '<span style="min-width:0"><span class="dir">Sljedeće</span><span class="ttl">' + esc(book.chapters[index + 1].title) + "</span></span>" + ICONS.arrowR + "</button>"
-    : '<button type="button" class="finish" data-action="open-book" data-book="' + book.id + '">' + ICONS.stamp + " Natrag na knjigu</button>";
-  return '<button type="button" class="back" data-action="open-book" data-book="' + book.id + '">' + ICONS.arrowL + " " + esc(book.title) + "</button>" +
-    '<div class="chapter-layout">' +
-      '<aside class="toc"><div class="box">' + tocInnerHtml(book, index) + "</div></aside>" +
-      '<article class="chapter">' +
-        '<details class="toc-mobile"><summary>Sadržaj knjige · ' + done + " od " + book.chapters.length + " dovršeno</summary>" + tocInnerHtml(book, index) + "</details>" +
-        '<div class="chapter-head"><div>' +
-          '<p class="kicker">POGLAVLJE ' + (index + 1) + " OD " + book.chapters.length + " · " + esc(book.category.toUpperCase()) + "</p>" +
-          "<h1>" + esc(chapter.title) + "</h1>" +
-          '<p class="mins">' + ICONS.clock + " " + chapter.minutes + " min čitanja</p>" +
-        "</div>" +
-        '<div class="font-ctl" role="group" aria-label="Veličina fonta">' +
-          '<button type="button" data-action="font-down" aria-label="Smanji font"' + (fontScale <= 0.9 ? " disabled" : "") + ">" + ICONS.minus + "</button>" +
-          '<span class="a" aria-hidden="true">A</span>' +
-          '<button type="button" data-action="font-up" aria-label="Povećaj font"' + (fontScale >= 1.3 ? " disabled" : "") + ">" + ICONS.plus + "</button>" +
-        "</div></div>" +
-        '<div class="chapter-body" style="font-size:' + fontScale + 'rem">' +
-          content.intro.map((p) => "<p>" + esc(p) + "</p>").join("") + "</div>" +
-        '<div class="tip">' + ICONS.bulb + "<p><strong>Savjet.</strong> " + esc(content.tip) + "</p></div>" +
-        '<section class="prompt-sec" aria-label="Gotov prompt"><div class="row">' +
-          "<h2>Gotov prompt: kopiraj i prilagodi</h2>" +
-          '<button type="button" class="copy-btn" data-action="copy-prompt">' + (copied ? ICONS.checkSm : ICONS.copy) + " " + (copied ? "Kopirano" : "Kopiraj") + "</button></div>" +
-          '<pre class="prompt" id="prompt-text">' + esc(content.prompt) + "</pre>" +
-          (copied ? '<p class="copied" role="status">Prompt je kopiran. Zalijepi ga u svoj AI alat i zamijeni oznake u zagradama.</p>' : "") +
-        "</section>" +
-        '<section class="steps-sec" aria-label="Koraci"><h2>Koraci</h2><ul>' + steps + "</ul></section>" +
-        '<button type="button" class="done-btn' + (isDone ? " is-done" : "") + '" data-action="toggle-done" data-chapter="' + chapter.id + '" aria-pressed="' + isDone + '">' +
-          ICONS.check + " " + (isDone ? "Poništi oznaku dovršenosti" : "Označi poglavlje kao dovršeno") + "</button>" +
-        '<nav class="ch-nav" aria-label="Navigacija poglavlja">' + prev + next + "</nav>" +
-      "</article></div>";
+function toolsHtml() {
+  const cards = TOOLS.map((t) =>
+    '<article class="tool-card"><h2>' + t.name + "</h2>" +
+    "<p><strong>Najbolji za:</strong> " + t.best + ".</p>" +
+    "<p><strong>Besplatno:</strong> " + t.free + ".</p>" +
+    "<p><strong>Pazi na:</strong> " + t.watch + ".</p>" +
+    '<a class="open" href="' + t.url + '" target="_blank" rel="noreferrer">Otvori ' + t.name + "</a></article>").join("");
+  return '<div class="page">' +
+    '<button type="button" class="back" data-action="nav" data-view="library">' + ICONS.arrowL + " Natrag u biblioteku</button>" +
+    '<p class="kicker" style="margin-top:1.5rem">AI PRIRUČNICI</p>' +
+    '<h1 style="margin-top:.75rem">Koji AI alat <em class="accent-em">odabrati?</em></h1>' +
+    '<p class="lede">Svi promptovi iz ove zbirke rade u svakom od ovih alata. Kopiraj prompt, otvori alat, zalijepi ga u novi razgovor i pošalji. Ako ne znaš odakle početi, kreni s ChatGPT-jem ili Copilotom. Za odgovore s izvorima uzmi Perplexity, za duge tekstove Claude, a ako već imaš Google račun, probaj Gemini.</p>' +
+    '<section class="tool-cards" aria-label="AI alati">' + cards + "</section>" +
+    '<p class="lede" style="margin-top:2rem">Besplatne verzije i njihova ograničenja mijenjaju se, pa podatke na ovoj stranici shvati kao orijentir. Provjereno u siječnju 2027. U svakom alatu vrijedi isto pravilo: ne upisuj osobne podatke, lozinke ni povjerljive dokumente i uvijek provjeri odgovor prije uporabe.</p>' +
+    "</div>";
 }
 
 function parseRoute() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   if (parts[0] === "o-zbirci") return { type: "about" };
+  if (parts[0] === "alati") return { type: "tools" };
   if (parts[0] === "saved") return { type: "saved" };
   if (parts[0] === "passport") return { type: "passport" };
   if (parts[0] === "knjiga" && parts[1]) {
     const book = bookById(parts[1]);
-    if (parts[2]) {
-      const index = Math.min(Math.max(parseInt(parts[2], 10) - 1 || 0, 0), book.chapters.length - 1);
-      return { type: "chapter", book, index };
-    }
-    return { type: "book", book };
+    const index = parts[2]
+      ? Math.min(Math.max(parseInt(parts[2], 10) - 1 || 0, 0), book.chapters.length - 1)
+      : -1;
+    return { type: "book", book, index };
   }
   return { type: "library" };
 }
@@ -652,23 +718,34 @@ function parseRoute() {
 let currentRoute = { type: "library" };
 function render(scrollTop) {
   const route = parseRoute();
-  const changedChapter = route.type === "chapter" &&
-    (currentRoute.type !== "chapter" || currentRoute.book.id !== route.book.id || currentRoute.index !== route.index);
-  if (changedChapter) { checkedSteps = new Set(); copied = false; }
+  if (route.type === "book") {
+    const sameBook = currentRoute.type === "book" && currentRoute.book.id === route.book.id;
+    if (!sameBook || route.index >= 0) openIndex = route.index;
+  } else {
+    openIndex = -1;
+  }
   currentRoute = route;
   const app = document.getElementById("app");
   if (route.type === "about") { app.innerHTML = aboutHtml(); document.title = "O zbirci i pravima · AI priručnici"; }
+  else if (route.type === "tools") { app.innerHTML = toolsHtml(); document.title = "Koji AI alat odabrati? · AI priručnici"; }
   else if (route.type === "saved") { app.innerHTML = savedHtml(); document.title = "Spremljene knjige · AI priručnici"; }
   else if (route.type === "passport") { app.innerHTML = passportHtml(); document.title = "Moja putovnica · AI priručnici"; }
-  else if (route.type === "book") { app.innerHTML = bookHtml(route.book); document.title = route.book.title + " · AI priručnici"; }
-  else if (route.type === "chapter") {
-    app.innerHTML = chapterHtml(route.book, route.index);
-    document.title = route.book.chapters[route.index].title + " · " + route.book.title;
+  else if (route.type === "book") {
+    app.innerHTML = bookHtml(route.book);
+    document.title = (openIndex >= 0 ? route.book.chapters[openIndex].title + " · " : "") + route.book.title + " · AI priručnici";
   } else { app.innerHTML = libraryHtml(); document.title = "AI priručnici"; }
   document.getElementById("nav-library").classList.toggle("active", route.type === "library");
   document.getElementById("nav-saved").classList.toggle("active", route.type === "saved");
   persist();
-  if (scrollTop !== false) window.scrollTo({ top: 0 });
+  if (route.type === "book" && openIndex >= 0 && scrollTop !== false) scrollToChapter(openIndex);
+  else if (scrollTop !== false) window.scrollTo({ top: 0 });
+}
+
+function scrollToChapter(index) {
+  requestAnimationFrame(() => {
+    const el = document.getElementById("chapter-" + index);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 }
 
 function go(hash) {
@@ -682,7 +759,31 @@ document.addEventListener("click", (e) => {
   const action = el.dataset.action;
   if (action === "nav") go(el.dataset.view === "library" ? "#/" : "#/" + el.dataset.view);
   else if (action === "open-book") go("#/knjiga/" + el.dataset.book);
-  else if (action === "open-chapter") go("#/knjiga/" + el.dataset.book + "/" + (parseInt(el.dataset.index, 10) + 1));
+  else if (action === "open-chapter") {
+    const idx = parseInt(el.dataset.index, 10);
+    if (currentRoute.type === "book" && currentRoute.book.id === el.dataset.book) {
+      openIndex = idx;
+      history.replaceState(null, "", "#/knjiga/" + el.dataset.book + "/" + (idx + 1));
+      render(false);
+      scrollToChapter(idx);
+    } else go("#/knjiga/" + el.dataset.book + "/" + (idx + 1));
+  }
+  else if (action === "toggle-chapter") {
+    const idx = parseInt(el.dataset.index, 10);
+    openIndex = openIndex === idx ? -1 : idx;
+    history.replaceState(null, "", openIndex >= 0
+      ? "#/knjiga/" + el.dataset.book + "/" + (idx + 1)
+      : "#/knjiga/" + el.dataset.book);
+    render(false);
+    if (openIndex >= 0) scrollToChapter(idx);
+  }
+  else if (action === "next-chapter") {
+    const idx = parseInt(el.dataset.index, 10);
+    openIndex = idx;
+    history.replaceState(null, "", "#/knjiga/" + el.dataset.book + "/" + (idx + 1));
+    render(false);
+    scrollToChapter(idx);
+  }
   else if (action === "toggle-saved") {
     const id = el.dataset.book;
     if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
@@ -696,12 +797,6 @@ document.addEventListener("click", (e) => {
     render(false);
   } else if (action === "reset-filter") {
     query = ""; category = "Sve";
-    render(false);
-  } else if (action === "font-down") {
-    fontScale = Math.max(0.9, Math.round((fontScale - 0.1) * 100) / 100);
-    render(false);
-  } else if (action === "font-up") {
-    fontScale = Math.min(1.3, Math.round((fontScale + 0.1) * 100) / 100);
     render(false);
   } else if (action === "share-collection") {
     const shareData = {
@@ -722,8 +817,9 @@ document.addEventListener("click", (e) => {
       });
     } else copyShare();
   } else if (action === "copy-prompt") {
-    const text = document.getElementById("prompt-text").textContent;
-    const done = () => { copied = true; render(false); };
+    const chapterId = el.dataset.chapter;
+    const text = document.getElementById("prompt-" + chapterId).value;
+    const done = () => { copiedId = chapterId; render(false); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
     } else fallbackCopy(text, done);
@@ -744,13 +840,32 @@ document.addEventListener("input", (e) => {
   if (e.target.id === "search") {
     query = e.target.value;
     document.getElementById("results").innerHTML = libraryResultsHtml();
+    return;
+  }
+  if (e.target.classList && e.target.classList.contains("field-input")) {
+    const chapterId = e.target.dataset.chapter;
+    const book = bookById(e.target.dataset.book);
+    const index = parseInt(e.target.dataset.index, 10);
+    const fields = Object.assign({ situation: "", goal: "", limits: "" }, fieldData[chapterId] || {});
+    fields[e.target.dataset.field] = e.target.value;
+    fieldData[chapterId] = fields;
+    delete promptDrafts[chapterId];
+    const promptEl = document.getElementById("prompt-" + chapterId);
+    if (promptEl) promptEl.value = buildPrompt(book, book.chapters[index], index, fields);
+    persist();
+    return;
+  }
+  if (e.target.classList && e.target.classList.contains("prompt-edit")) {
+    promptDrafts[e.target.dataset.chapter] = e.target.value;
+    persist();
   }
 });
 
 document.addEventListener("change", (e) => {
   if (e.target.matches("[data-step]")) {
-    const i = parseInt(e.target.dataset.step, 10);
-    if (e.target.checked) checkedSteps.add(i); else checkedSteps.delete(i);
+    const key = e.target.dataset.chapter + ":" + e.target.dataset.step;
+    if (e.target.checked) checkedSteps.add(key); else checkedSteps.delete(key);
+    persist();
     render(false);
   }
 });
