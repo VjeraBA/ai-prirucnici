@@ -110,6 +110,10 @@ main{padding-bottom:5rem}
 .empty{text-align:center;color:var(--dim);padding:4rem 0}
 .empty button,.link-btn{font-weight:600;color:var(--accent);text-decoration:underline}
 .page{padding-top:3rem}
+.about{max-width:42rem;margin:0 auto}
+.about h2{font-family:var(--serif);font-size:1.375rem;font-weight:600;margin:2.25rem 0 0}
+.about p{color:var(--dim);line-height:1.7;margin:.625rem 0 0}
+.about p a{font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
 .page h1{font-family:var(--serif);font-size:2.25rem;font-weight:600;margin:0}
 .page .lede{color:var(--dim);margin-top:.75rem;line-height:1.65;max-width:36rem}
 .back{display:inline-flex;align-items:center;gap:.375rem;font-size:.875rem;font-weight:500;color:var(--dim);margin-top:2rem}
@@ -229,10 +233,9 @@ pre.prompt{margin:.75rem 0 0;overflow-x:auto;white-space:pre-wrap;border-radius:
 .ch-nav button.finish .dir{color:inherit}
 .ch-nav .ttl{font-size:.875rem;font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:11rem}
 footer.site{border-top:1px solid var(--border)}
-footer.site .inner{max-width:48rem;margin:0 auto;padding:2rem 1rem;text-align:center}
-footer.site .note{font-size:.875rem;line-height:1.65;color:var(--dim);margin:0}
+footer.site .inner{max-width:48rem;margin:0 auto;padding:1.25rem 1rem;text-align:center}
+footer.site .note{font-size:.8125rem;line-height:1.6;color:var(--dim);margin:0}
 footer.site .note a{font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
-footer.site .line{margin:1rem 0 0;font-family:var(--mono);font-size:.75rem;letter-spacing:.18em;color:var(--dim)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -253,11 +256,7 @@ footer.site .line{margin:1rem 0 0;font-family:var(--mono);font-size:.75rem;lette
 <main id="app" class="wrap"></main>
 <footer class="site">
   <div class="inner">
-    <p class="note">Ova je zbirka nadahnuta stranicom <a href="https://aiplaybooks.pages.dev/" target="_blank" rel="noreferrer">AI Playbooks</a> autora <a href="https://x.com/Qw0rthless" target="_blank" rel="noreferrer">@Qw0rthless</a>. Sadržaj je napisan izvorno na hrvatskom jeziku i dijeli se besplatno za obrazovanje.</p>
-    <p class="note" style="margin-top:.75rem">Hrvatsku verziju priredila je i jezično prilagodila <a href="https://github.com/VjeraBA" target="_blank" rel="noreferrer">Vjera Barbir Alavanja</a>. Slobodno je dijeli dalje uz navođenje izvora. Komercijalna uporaba nije dopuštena bez dogovora s autorima. <a href="https://github.com/VjeraBA/ai-prirucnici" target="_blank" rel="noreferrer">Prava korištenja</a></p>
-    <p class="note" style="margin-top:.75rem">Bez prijave i bez praćenja. Spremljene knjige i napredak čuvaju se samo u tvom pregledniku.</p>
-    <p class="line">ZBIRKA AI PRIRUČNIKA · IZDANJE 2027. · 30 KNJIGA · 300 VODIČA</p>
-    <p class="line" style="margin-top:.5rem">VERZIJA 1.1 · SIJEČANJ 2027.</p>
+    <p class="note">© 2027. <a href="https://github.com/VjeraBA" target="_blank" rel="noreferrer">Vjera Barbir Alavanja</a> · Verzija 1.2, siječanj 2027. · <a href="#/o-zbirci">O zbirci i pravima</a></p>
   </div>
 </footer>
 <script>
@@ -446,9 +445,10 @@ function libraryResultsHtml() {
   } else {
     html += '<section class="grid" aria-label="Knjige">' + visible.map(coverHtml).join("") + "</section>";
   }
-  html += '<p class="statsline" style="text-align:center">' + visible.length + " od " + BOOKS.length + " knjiga · " + TOTAL_CHAPTERS +
-    " poglavlja · 6 kategorija. Sve besplatno, bez prijave." +
-    (doneIds.size ? " · dovršio/la si " + doneIds.size + " poglavlja" : "") + "</p>";
+  const stats = [];
+  if (visible.length !== BOOKS.length) stats.push("Prikazano: " + visible.length + " od " + BOOKS.length + " knjiga");
+  if (doneIds.size) stats.push("Dovršio/la si " + doneIds.size + " od " + TOTAL_CHAPTERS + " poglavlja");
+  if (stats.length) html += '<p class="statsline" style="text-align:center">' + stats.join(" · ") + "</p>";
   return html;
 }
 
@@ -470,6 +470,24 @@ function libraryHtml() {
       '<div class="chips" role="group" aria-label="Filter kategorija">' + chips + "</div>" +
     "</section>" +
     '<div id="results">' + libraryResultsHtml() + "</div>";
+}
+
+function aboutHtml() {
+  return '<div class="page about">' +
+    '<button type="button" class="back" data-action="nav" data-view="library">' + ICONS.arrowL + " Natrag u biblioteku</button>" +
+    '<p class="kicker" style="margin-top:1.5rem">AI PRIRUČNICI</p>' +
+    '<h1 style="margin-top:.75rem">O zbirci i <em class="accent-em">pravima</em></h1>' +
+    "<h2>Kako je nastala zbirka</h2>" +
+    '<p>Ova je zbirka nadahnuta stranicom <a href="https://aiplaybooks.pages.dev/" target="_blank" rel="noreferrer">AI Playbooks</a> autora <a href="https://x.com/Qw0rthless" target="_blank" rel="noreferrer">@Qw0rthless</a>. Sadržaj je napisan izvorno na hrvatskom jeziku, prema ideji i strukturi originala, i dijeli se besplatno za obrazovanje.</p>' +
+    "<h2>Autorstvo i prava</h2>" +
+    '<p>Hrvatsku verziju priredila je i jezično prilagodila <a href="https://github.com/VjeraBA" target="_blank" rel="noreferrer">Vjera Barbir Alavanja</a>. Slobodno je dijeli dalje uz navođenje izvora. Komercijalna uporaba, primjerice prodaja zbirke ili njezinih dijelova, nije dopuštena bez dogovora s autorima. Potpuna prava korištenja nalaze se u <a href="https://github.com/VjeraBA/ai-prirucnici" target="_blank" rel="noreferrer">repozitoriju na GitHubu</a>.</p>' +
+    "<h2>Privatnost</h2>" +
+    "<p>Stranica radi bez prijave i bez praćenja. Spremljene knjige i napredak čuvaju se samo u tvom pregledniku i ne šalju se nikamo.</p>" +
+    "<h2>Izdanje i verzija</h2>" +
+    "<p>Zbirka AI priručnika, izdanje 2027. Ukupno 30 knjiga u 6 kategorija i 300 praktičnih vodiča. Verzija stranice 1.2, siječanj 2027.</p>" +
+    '<div class="share-row" style="justify-content:flex-start;margin-top:2.5rem"><button type="button" class="share-btn" data-action="share-collection">' + ICONS.share + " Podijeli zbirku</button>" +
+    (shareCopied ? '<span class="share-msg" role="status">Poveznica je kopirana. Zalijepi je gdje želiš.</span>' : "") + "</div>" +
+    "</div>";
 }
 
 function savedHtml() {
@@ -617,6 +635,7 @@ function chapterHtml(book, index) {
 
 function parseRoute() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  if (parts[0] === "o-zbirci") return { type: "about" };
   if (parts[0] === "saved") return { type: "saved" };
   if (parts[0] === "passport") return { type: "passport" };
   if (parts[0] === "knjiga" && parts[1]) {
@@ -638,7 +657,8 @@ function render(scrollTop) {
   if (changedChapter) { checkedSteps = new Set(); copied = false; }
   currentRoute = route;
   const app = document.getElementById("app");
-  if (route.type === "saved") { app.innerHTML = savedHtml(); document.title = "Spremljene knjige · AI priručnici"; }
+  if (route.type === "about") { app.innerHTML = aboutHtml(); document.title = "O zbirci i pravima · AI priručnici"; }
+  else if (route.type === "saved") { app.innerHTML = savedHtml(); document.title = "Spremljene knjige · AI priručnici"; }
   else if (route.type === "passport") { app.innerHTML = passportHtml(); document.title = "Moja putovnica · AI priručnici"; }
   else if (route.type === "book") { app.innerHTML = bookHtml(route.book); document.title = route.book.title + " · AI priručnici"; }
   else if (route.type === "chapter") {
