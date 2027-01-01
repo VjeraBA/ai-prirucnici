@@ -267,6 +267,8 @@ pre.prompt{margin:.75rem 0 0;overflow-x:auto;white-space:pre-wrap;border-radius:
 .tool-card p strong{color:var(--text)}
 .tool-card a.open{display:inline-flex;margin-top:1rem;font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
 .share-btn{text-decoration:none}
+.page .lede.wide{max-width:none}
+.tool-card.suggest{border-style:dashed;background:transparent;box-shadow:none}
 footer.site{border-top:1px solid var(--border)}
 footer.site .inner{max-width:48rem;margin:0 auto;padding:1.25rem 1rem;text-align:center}
 footer.site .note{font-size:.8125rem;line-height:1.6;color:var(--dim);margin:0}
@@ -291,7 +293,7 @@ footer.site .note a{font-weight:600;color:var(--accent);text-decoration:underlin
 <main id="app" class="wrap"></main>
 <footer class="site">
   <div class="inner">
-    <p class="note">© 2027. <a href="https://github.com/VjeraBA" target="_blank" rel="noreferrer">Vjera Barbir Alavanja</a> · Verzija 2.0, siječanj 2027. · <a href="#/o-zbirci">O zbirci i pravima</a></p>
+    <p class="note">© 2027. <a href="https://vjeraba.github.io/" target="_blank" rel="noreferrer">Vjera Barbir Alavanja</a> · Verzija 2.1, siječanj 2027. · <a href="#/o-zbirci">O zbirci i pravima</a></p>
   </div>
 </footer>
 <script>
@@ -543,11 +545,11 @@ function aboutHtml() {
     "<h2>Kako je nastala zbirka</h2>" +
     '<p>Ova je zbirka nadahnuta stranicom <a href="https://aiplaybooks.pages.dev/" target="_blank" rel="noreferrer">AI Playbooks</a> autora <a href="https://x.com/Qw0rthless" target="_blank" rel="noreferrer">@Qw0rthless</a>. Sadržaj je napisan izvorno na hrvatskom jeziku, prema ideji i strukturi originala, i dijeli se besplatno za obrazovanje.</p>' +
     "<h2>Autorstvo i prava</h2>" +
-    '<p>Hrvatsku verziju priredila je i jezično prilagodila <a href="https://github.com/VjeraBA" target="_blank" rel="noreferrer">Vjera Barbir Alavanja</a>. Slobodno je dijeli dalje uz navođenje izvora. Komercijalna uporaba, primjerice prodaja zbirke ili njezinih dijelova, nije dopuštena bez dogovora s autorima. Potpuna prava korištenja nalaze se u <a href="https://github.com/VjeraBA/ai-prirucnici" target="_blank" rel="noreferrer">repozitoriju na GitHubu</a>.</p>' +
+    '<p>Hrvatsku verziju priredila je i jezično prilagodila <a href="https://vjeraba.github.io/" target="_blank" rel="noreferrer">Vjera Barbir Alavanja</a>. Slobodno je dijeli dalje uz navođenje izvora. Komercijalna uporaba, primjerice prodaja zbirke ili njezinih dijelova, nije dopuštena bez dogovora s autorima. Potpuna prava korištenja nalaze se u <a href="https://github.com/VjeraBA/ai-prirucnici" target="_blank" rel="noreferrer">repozitoriju na GitHubu</a>.</p>' +
     "<h2>Privatnost</h2>" +
     "<p>Stranica radi bez prijave i bez praćenja. Spremljene knjige i napredak čuvaju se samo u tvom pregledniku i ne šalju se nikamo.</p>" +
     "<h2>Izdanje i verzija</h2>" +
-    "<p>Zbirka AI priručnika, izdanje 2027. Ukupno 30 knjiga u 6 kategorija i 300 praktičnih vodiča. Verzija stranice 2.0, siječanj 2027. Novo u ovoj verziji: poglavlja se otvaraju kao kartice unutar knjige, kontekst upisuješ u polja prije kopiranja prompta, a tu je i vodič za odabir AI alata.</p>" +
+    "<p>Zbirka AI priručnika, izdanje 2027. Ukupno 30 knjiga u 6 kategorija i 300 praktičnih vodiča. Verzija stranice 2.1, siječanj 2027. Novo u ovoj verziji: poglavlja se otvaraju kao kartice unutar knjige, kontekst upisuješ u polja prije kopiranja prompta, a tu je i vodič za odabir AI alata.</p>" +
     '<div class="share-row" style="justify-content:flex-start;margin-top:2.5rem"><button type="button" class="share-btn" data-action="share-collection">' + ICONS.share + " Podijeli zbirku</button>" +
     (shareCopied ? '<span class="share-msg" role="status">Poveznica je kopirana. Zalijepi je gdje želiš.</span>' : "") + "</div>" +
     "</div>";
@@ -689,13 +691,16 @@ function toolsHtml() {
     "<p><strong>Besplatno:</strong> " + t.free + ".</p>" +
     "<p><strong>Pazi na:</strong> " + t.watch + ".</p>" +
     '<a class="open" href="' + t.url + '" target="_blank" rel="noreferrer">Otvori ' + t.name + "</a></article>").join("");
+  const suggestCard = '<article class="tool-card suggest"><h2>Tvoj prijedlog?</h2>' +
+    "<p>Želiš li preporučiti AI chatbot koji ti je jako koristan? Pošalji nam njegov naziv i poveznicu na e-mail. Pregledat ćemo ga i, ako zadovoljava naše smjernice, objaviti na ovoj stranici.</p>" +
+    '<a class="open" href="mailto:vibecodearts@gmail.com?subject=Prijedlog%20AI%20chatbota%20za%20AI%20priru%C4%8Dnike">vibecodearts@gmail.com</a></article>';
   return '<div class="page">' +
     '<button type="button" class="back" data-action="nav" data-view="library">' + ICONS.arrowL + " Natrag u biblioteku</button>" +
     '<p class="kicker" style="margin-top:1.5rem">AI PRIRUČNICI</p>' +
     '<h1 style="margin-top:.75rem">Koji AI alat <em class="accent-em">odabrati?</em></h1>' +
-    '<p class="lede">Svi promptovi iz ove zbirke rade u svakom od ovih alata. Kopiraj prompt, otvori alat, zalijepi ga u novi razgovor i pošalji. Ako ne znaš odakle početi, kreni s ChatGPT-jem ili Copilotom. Za odgovore s izvorima uzmi Perplexity, za duge tekstove Claude, a ako već imaš Google račun, probaj Gemini.</p>' +
-    '<section class="tool-cards" aria-label="AI alati">' + cards + "</section>" +
-    '<p class="lede" style="margin-top:2rem">Besplatne verzije i njihova ograničenja mijenjaju se, pa podatke na ovoj stranici shvati kao orijentir. Provjereno u siječnju 2027. U svakom alatu vrijedi isto pravilo: ne upisuj osobne podatke, lozinke ni povjerljive dokumente i uvijek provjeri odgovor prije uporabe.</p>' +
+    '<p class="lede wide">Svi promptovi iz ove zbirke rade u svakom od ovih alata. Kopiraj prompt, otvori alat, zalijepi ga u novi razgovor i pošalji. Ako ne znaš odakle početi, kreni s ChatGPT-jem ili Copilotom. Za odgovore s izvorima uzmi Perplexity, za duge tekstove Claude, a ako već imaš Google račun, probaj Gemini.</p>' +
+    '<section class="tool-cards" aria-label="AI alati">' + cards + suggestCard + "</section>" +
+    '<p class="lede wide" style="margin-top:2rem">Besplatne verzije i njihova ograničenja mijenjaju se, pa podatke na ovoj stranici shvati kao orijentir. Provjereno u siječnju 2027. U svakom alatu vrijedi isto pravilo: ne upisuj osobne podatke, lozinke ni povjerljive dokumente i uvijek provjeri odgovor prije uporabe.</p>' +
     "</div>";
 }
 
